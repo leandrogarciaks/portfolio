@@ -23,7 +23,10 @@ export const ProjectCard = ({ projects }: ProyectCardProps) => {
           <div className="project-title-row flex justify-between">
             <p className="text-2xl font-bold">{project.title}</p>
             <div className="content-button flex gap-2">
-              <button className="group/link cursor-pointer">
+              <button
+                className="group/link cursor-pointer"
+                title="Ver más info"
+              >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -44,6 +47,7 @@ export const ProjectCard = ({ projects }: ProyectCardProps) => {
                 href={project.urlGitHub}
                 target="_blank"
                 className="group/link flex items-center"
+                title="Ver repositorio"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -61,28 +65,32 @@ export const ProjectCard = ({ projects }: ProyectCardProps) => {
                   <path d="M9 18c-4.51 2-5-2-7-2"></path>
                 </svg>
               </a>
-              <a
-                href={project.urlPageDemo}
-                target="_blank"
-                className="group/link flex items-center"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="lucide lucide-external-link text-secondary-text group-hover/link:text-lime size-5 transition-all duration-300"
-                  aria-hidden="true"
-                  data-tsd-source="/src/components/portfolio/project-actions.tsx:35:21"
+
+              {project.urlPageDemo !== "" && (
+                <a
+                  href={project.urlPageDemo}
+                  target="_blank"
+                  className="group/link flex items-center"
+                  title="Ver Demo"
                 >
-                  <path d="M15 3h6v6"></path>
-                  <path d="M10 14 21 3"></path>
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                </svg>
-              </a>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="lucide lucide-external-link text-secondary-text group-hover/link:text-lime size-5 transition-all duration-300"
+                    aria-hidden="true"
+                    data-tsd-source="/src/components/portfolio/project-actions.tsx:35:21"
+                  >
+                    <path d="M15 3h6v6"></path>
+                    <path d="M10 14 21 3"></path>
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+              )}
             </div>
           </div>
           <div className="project-description">

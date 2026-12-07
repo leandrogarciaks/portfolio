@@ -5,6 +5,7 @@ export const technologies = [
   "React",
   "Magento",
   "JavaScript",
+  "Python",
 ] as const satisfies readonly SkillName[];
 
 export const filters = ["Todos", ...technologies] as const;
@@ -90,5 +91,26 @@ export const projects: Project[] = [
     technologies: ["Magento", "JavaScript", "Sass", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://newbalance.cl/",
+  },
+  {
+    id: 7,
+    title: "FastAPI - Carrito de compras",
+    subtitle:
+      "API REST para la gestión de productos y operaciones de compra, desarrollada con Python y FastAPI.",
+    image: "src/assets/projects/cart-swagger-ui-FastAPI.png",
+    technologies: ["Python", "FastAPI"],
+    urlGitHub:
+      "https://github.com/leandrogarciaks/python-language-seminar-laboratory",
+    urlPageDemo: "",
+  },
+  {
+    id: 8,
+    title: "FastAPI - Autores, libros y editoriales",
+    subtitle:
+      "API REST para la gestión de libros, autores y editoriales, desarrollada con Python y FastAPI.",
+    image: "src/assets/projects/authors-swagger-ui-FastAPI.png",
+    technologies: ["Python", "FastAPI"],
+    urlGitHub: "https://github.com/leandrogarciaks/library-api",
+    urlPageDemo: "",
   },
 ];
