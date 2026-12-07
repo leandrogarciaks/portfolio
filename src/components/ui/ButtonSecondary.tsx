@@ -5,7 +5,7 @@ interface ButtonPrimaryProps {
 export const ButtonSecondary = ({ textBoton }: ButtonPrimaryProps) => {
   return (
     <>
-      <button className="group border-border m-auto flex w-80 cursor-pointer items-center justify-center gap-2 rounded-xl border px-10 py-3 text-white sm:m-0 sm:my-5 sm:max-w-62.5">
+      <button className="group border-border m-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-10 py-3 text-white sm:m-0 sm:my-5 sm:max-w-62.5">
         {textBoton}
         <svg
           xmlns="http://www.w3.org/2000/svg"
