@@ -1,11 +1,12 @@
 import { Navbar } from "./components/navbar/Navbar";
+import { HeroSections } from "./sections/hero/HeroSections";
 
 export const App = () => {
   return (
     <>
       <Navbar />
       <main>
-        <h1>Portfolio Leandro</h1>
+        <HeroSections />
       </main>
     </>
   );
