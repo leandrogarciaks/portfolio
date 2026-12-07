@@ -10,6 +10,7 @@ import typescript from "../assets/skills/typescript.svg";
 import shadcn_ui from "../assets/skills/shadcn_ui.svg";
 import python from "../assets/skills/python.svg";
 import nodejs from "../assets/skills/nodejs.svg";
+import fastapi from "../assets/skills/fastapi.svg";
 
 export interface skill {
   id: number;
@@ -30,6 +31,7 @@ export const skills = [
   { id: 10, name: "shadcn / ui", image: shadcn_ui },
   { id: 11, name: "Python", image: python },
   { id: 12, name: "Node Js", image: nodejs },
+  { id: 13, name: "FastAPI", image: fastapi },
 ];
 
 export type Skill = (typeof skills)[number];
