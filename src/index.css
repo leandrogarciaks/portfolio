@@ -7,3 +7,89 @@ lg (1024px)
 xl (1280px)
 2xl (1536px)
 */
+
+@theme {
+  /* Dark */
+  /* Fondo del encabezado, el inicio y el bloque de contacto */
+  --color-charcoal: oklch(0.185 0.004 140);
+  /*Textos y títulos dentro de las zonas oscuras*/
+  --color-dark-text: oklch(0.97 0.003 120);
+  /* Textos secundarios y etiquetas en zonas oscuras */
+  --color-muted-dark: oklch(0.69 0.008 120);
+
+  /* Accent */
+  /*Acento: punto de disponibilidad, .dev, subrayados, foco*/
+  --color-lime: oklch(0.89 0.18 126);
+  /*Fondo de acento en hover*/
+  --color-pale-green: oklch(0.94 0.035 126);
+  /*Anillo de foco al tabular*/
+  --color-focus: oklch(0.72 0.16 126);
+
+  /* Light */
+  /*Fondo general de la página*/
+  --color-warm-white: oklch(0.985 0.003 120);
+  /*Títulos y párrafos sobre blanco*/
+  --color-primary-text: oklch(0.22 0.005 140);
+  /*Descripciones, fechas, etiquetas de sección*/
+  --color-secondary-text: oklch(0.48 0.008 140);
+
+  /* Borders */
+  /*Bordes finitos que separan secciones*/
+  --color-border: oklch(0.89 0.005 140);
+
+  /* Soft backgrounds */
+  /*Fondos de imágenes de proyecto y estados vacíos*/
+  --color-soft-background: oklch(0.968 0.007 247.896);
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.menu-toggle {
+  position: relative;
+  z-index: 1001;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #171923;
+}
+
+.mobile-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+
+  list-style: none;
+  padding: 0;
+}
+
+.mobile-links a {
+  color: white;
+  font-size: 2rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-links a:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu {
+    display: flex;
+  }
+}
