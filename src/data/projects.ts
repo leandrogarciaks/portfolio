@@ -1,3 +1,12 @@
+import heroesApp from "../assets/projects/heroes-app-frontend.png";
+import taskManager from "../assets/projects/task-manager.png";
+import shoppingCart from "../assets/projects/shopping-cart.png";
+import calendarBackend from "../assets/projects/calendar-backend.png";
+import tesloShop from "../assets/projects/tesloshop.png";
+import newBalance from "../assets/projects/new-balance.png";
+import cartSwaggersUi from "../assets/projects/cart-swagger-ui-FastAPI.png";
+import authorsSwaggersUi from "../assets/projects/authors-swagger-ui-FastAPI.png";
+
 import type { SkillName } from "./skills";
 
 // Solo las tecnologías que querés como botones de filtro
@@ -26,7 +35,7 @@ export const projects: Project[] = [
     id: 1,
     title: "Heroes app",
     subtitle: "Buscador de personajes y superhéroes.",
-    image: "./src/assets/projects/heroes-app-frontend.png",
+    image: heroesApp,
     technologies: ["React", "JavaScript"],
     urlGitHub: "https://github.com/leandrogarciaks/heroes-app-frontend",
     urlPageDemo: "https://leandrogarciaks.github.io/heroes-app-frontend",
@@ -35,7 +44,7 @@ export const projects: Project[] = [
     id: 2,
     title: "Task Manger",
     subtitle: "Aplicación de gestión de tareas.",
-    image: "./src/assets/projects/task-manager.png",
+    image: taskManager,
     technologies: ["React", "JavaScript", "TypeScript", "Tailwind CSS"],
     urlGitHub: "https://github.com/leandrogarciaks/task-manager",
     urlPageDemo: "https://leandrogarciaks.github.io/task-manager/",
@@ -44,7 +53,7 @@ export const projects: Project[] = [
     id: 3,
     title: "Shoppind Cart",
     subtitle: "Aplicación de gestión de tareas.",
-    image: "./src/assets/projects/shopping-cart.png",
+    image: shoppingCart,
     technologies: [
       "React",
       "JavaScript",
@@ -59,7 +68,7 @@ export const projects: Project[] = [
     id: 4,
     title: "Calendar API",
     subtitle: "API REST para gestión de eventos.",
-    image: "./src/assets/projects/calendar-backend.png",
+    image: calendarBackend,
     technologies: [
       "JavaScript",
       "Node Js" /*  "Express", "MongoDB", "Mongoose" */,
@@ -72,7 +81,7 @@ export const projects: Project[] = [
     title: "Teslo shop api",
     subtitle:
       "E-commerce con autenticación, filtros y panel de administración.",
-    image: "./src/assets/projects/tesloshop.png",
+    image: tesloShop,
     technologies: [
       "React",
       "TypeScript",
@@ -87,7 +96,7 @@ export const projects: Project[] = [
     title: "New Balance CL",
     subtitle:
       "E-commerce con autenticación, filtros y panel de administración.",
-    image: "./src/assets/projects/new-balance.png",
+    image: newBalance,
     technologies: ["Magento", "JavaScript", "Sass", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://newbalance.cl/",
@@ -97,7 +106,7 @@ export const projects: Project[] = [
     title: "FastAPI - Carrito de compras",
     subtitle:
       "API REST para la gestión de productos y operaciones de compra, desarrollada con Python y FastAPI.",
-    image: "./src/assets/projects/cart-swagger-ui-FastAPI.png",
+    image: cartSwaggersUi,
     technologies: ["Python", "FastAPI"],
     urlGitHub:
       "https://github.com/leandrogarciaks/python-language-seminar-laboratory",
@@ -108,7 +117,7 @@ export const projects: Project[] = [
     title: "FastAPI - Autores, libros y editoriales",
     subtitle:
       "API REST para la gestión de libros, autores y editoriales, desarrollada con Python y FastAPI.",
-    image: "./src/assets/projects/authors-swagger-ui-FastAPI.png",
+    image: authorsSwaggersUi,
     technologies: ["Python", "FastAPI"],
     urlGitHub: "https://github.com/leandrogarciaks/library-api",
     urlPageDemo: "",
