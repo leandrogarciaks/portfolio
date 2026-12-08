@@ -1,5 +1,6 @@
 import { Navbar } from "./components/navbar/Navbar";
-import { skills } from "./data/skills";
+import { skillCategories, skills } from "./data/skills";
+import { AboutMeSections } from "./sections/about-me/AboutMeSections";
 import { HeroSections } from "./sections/hero/HeroSections";
 import { ProjectsSection } from "./sections/projects/ProjectsSection";
 import { SkillsSections } from "./sections/skills/SkillsSections";
@@ -10,8 +11,9 @@ export const App = () => {
       <Navbar />
       <main>
         <HeroSections />
-        <SkillsSections skills={skills} />
+        <SkillsSections skills={skills.filter((skill) => skill.featured)} />
         <ProjectsSection />
+        <AboutMeSections skills={skills} skillCategories={skillCategories} />
       </main>
     </>
   );

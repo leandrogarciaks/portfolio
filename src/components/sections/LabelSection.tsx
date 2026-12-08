@@ -4,7 +4,7 @@ interface LabelSectionProps {
   labelColor: string;
   title: string;
   titleColor: string;
-  subtitle: string;
+  subtitle?: string;
 }
 
 export const LabelSection = ({
