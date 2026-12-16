@@ -25,7 +25,7 @@ export const AboutMeSections = ({
 
   return (
     <>
-      <section className="proyects border-border/50 border border-b">
+      <section className="proyects border-border/50 border border-b px-5 py-10">
         <LabelSection
           numberSection={"02"}
           labelSection={"UN POCO SOBRE MI"}

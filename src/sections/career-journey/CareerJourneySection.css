@@ -1,0 +1,73 @@
+.work-experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 2rem;
+  color: #1a1a1a;
+}
+
+.work-experience-item {
+  display: flex;
+  gap: 1.75rem;
+}
+
+/* --- Columna izquierda (Círculo y línea) --- */
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.2rem; /* Alinea el círculo con el texto de la fecha */
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #555;
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+.dot.active {
+  background-color: #a3e635; /* Verde lima de la captura */
+  border-color: #1a1a1a;
+}
+
+.line {
+  width: 1px;
+  flex-grow: 1;
+  background-color: #d4d4d4;
+  margin-top: 0.5rem;
+}
+
+/* --- Columna derecha (Textos) --- */
+.work-experience-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem 0;
+  color: #111;
+}
+
+.company {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1.25rem;
+}
+
+.text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #444;
+  margin: 0;
+}

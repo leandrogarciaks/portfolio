@@ -20,7 +20,7 @@ export const HeroSections = () => {
     <>
       <section
         id="hero"
-        className="hero bg-charcoal flex min-h-[calc(100dvh-80px)] flex-col justify-between"
+        className="hero bg-charcoal flex min-h-[calc(100dvh-80px)] flex-col justify-between px-5"
       >
         {/* Fondo animado */}
         <div
@@ -36,22 +36,22 @@ export const HeroSections = () => {
         </div>
 
         <div className="relative z-10 flex min-h-[calc(100dvh-80px)] flex-col">
-          <div className="status flex items-center gap-2 p-3.75">
+          <div className="status flex items-center gap-2 py-3.75">
             <span className="bg-lime h-2 w-2 shrink-0 animate-pulse rounded-full"></span>
-            <span className="text-muted-dark">
+            <span className="text-muted-dark font-mono">
               Disponible para nuevos desafíos
             </span>
           </div>
-          <div className="title flex-1 p-3.75 pt-5">
-            <h1 className="text-dark-text text-6xl font-medium">
+          <div className="title flex-1 py-3.75 pt-5">
+            <h1 className="text-dark-text font-mono text-6xl font-medium">
               Hola, soy Leandro <span className="text-lime">.</span> <br />
               <span className="text-lime">Frontend</span> Developer{" "}
               <span className="text-lime"></span>
             </h1>
-            <p className="subtitle text-muted-dark pt-8 pb-10 text-xl md:w-1/2 md:text-2xl">
+            <p className="subtitle text-muted-dark pt-8 pb-10 font-sans text-base md:w-1/2 md:text-2xl">
               Cuento con{" "}
               <strong className="text-dark-text">
-                más de 7 años de experiencia
+                más de varios años de experiencia
               </strong>{" "}
               en desarrollo y maquetación de sitios web y E-commerce. Me
               interesa la tecnología y el desarrollo web. Disfruto trabajar en
@@ -61,12 +61,15 @@ export const HeroSections = () => {
             </p>
             <div className="button-cta flex flex-col gap-5 sm:flex-row">
               <ButtonPrimary textBoton={"Ver proyectos"} />
-              <ButtonSecondary textBoton={"Hablemos"} />
+              <ButtonSecondary
+                textBoton={"Descargar CV"}
+                colorText="text-white"
+              />
             </div>
           </div>
           <hr />
           <div className="hero-bottom border-border/10 border-t">
-            <div className="flex items-center justify-between gap-4 p-3.75">
+            <div className="flex items-center justify-between gap-4 py-3.75">
               <div className="flex items-center gap-1.5">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

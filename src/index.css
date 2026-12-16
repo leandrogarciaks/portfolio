@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jetbrains-mono/JetBrainsMono-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("./assets/fonts/work-sans/WorkSans-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Breakpoint prefix	Minimum width	CSS
 sm (640px)
 md (768px)
@@ -9,6 +27,8 @@ xl (1280px)
 */
 
 @theme {
+  --font-sans: "Work Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
   /* Dark */
   /* Fondo del encabezado, el inicio y el bloque de contacto */
   --color-charcoal: oklch(0.185 0.004 140);
