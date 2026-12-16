@@ -19,7 +19,7 @@ export const FilterButtons = <T extends string>({
   count,
 }: FilterButtonsProps<T>) => {
   return (
-    <div className="proyect-filter flex flex-wrap gap-2 p-3.75">
+    <div className="proyect-filter flex flex-wrap gap-2 py-3.75">
       {filters.map((filter) => {
         console.log({ filters });
         const id = typeof filter === "string" ? filter : filter.id;
@@ -34,9 +34,13 @@ export const FilterButtons = <T extends string>({
               activeFilter === id
                 ? "bg-charcoal text-dark-text hover:bg-charcoal hover:text-dark-text border"
                 : "hover:border-lime/80 hover:bg-lime/30"
-            } border-border flex cursor-pointer items-center gap-2 rounded-sm border p-3 transition-all duration-300 hover:border`}
+            } border-border flex cursor-pointer items-center gap-2 rounded-sm border px-3 py-0.5 transition-all duration-300 hover:border`}
           >
-            {filter === "Todos" && <span>{count}</span>}
+            {filter === "Todos" && (
+              <span className="rounded-full border px-1 py-0.5 text-xs">
+                {count}
+              </span>
+            )}
 
             {image && (
               <span

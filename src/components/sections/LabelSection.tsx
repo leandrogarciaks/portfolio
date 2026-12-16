@@ -17,7 +17,7 @@ export const LabelSection = ({
 }: LabelSectionProps) => {
   return (
     <>
-      <div className="section-label flex flex-col gap-5 p-3.75">
+      <div className="section-label flex flex-col gap-5">
         <p className={`${labelColor} text-xs`}>
           {numberSection} <span className="px-1.5">/</span>{" "}
           <span className={titleColor}>{labelSection}</span>
