@@ -15,7 +15,6 @@ export const ProjectsSection = () => {
             "Una selección de proyectos y experiencias de mi recorrido como desarrollador."
           }
         />
-        {/* <div className="section-label"></div> */}
 
         <ProjectGrid />
       </section>

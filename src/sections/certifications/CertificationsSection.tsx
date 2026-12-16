@@ -1,0 +1,31 @@
+import { LabelSection } from "../../components/sections/LabelSection";
+import { certifications } from "../../data/certification";
+import { CertificationsItem } from "./CertificationsItem";
+
+export const CertificationsSection = () => {
+  return (
+    <>
+      <section className="px-5">
+        <LabelSection
+          numberSection={"04"}
+          labelSection={"CERTIFICADOS Y CURSOS"}
+          labelColor={"text-primary-text"}
+          title={"Formación y desarrollo profesional."}
+          titleColor={"text-muted-dark"}
+          subtitle={
+            "Cursos y certificados que complementan mi experiencia profesional."
+          }
+        />
+
+        <div className="certification-content grid w-full grid-cols-2 gap-[10px] sm:grid-cols-3 xl:grid-cols-4">
+          {certifications.map((certification) => (
+            <CertificationsItem
+              key={certification.id}
+              certification={certification}
+            />
+          ))}
+        </div>
+      </section>
+    </>
+  );
+};

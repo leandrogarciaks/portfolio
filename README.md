@@ -13,12 +13,12 @@ Sitio personal de portfolio construido con React 19, TypeScript, Vite y Tailwind
 
 ## Comandos
 
-| Comando | Propósito |
-|---------|-----------|
-| `npm run dev` | Inicia el servidor de desarrollo con HMR |
-| `npm run build` | Typecheck (`tsc -b`) y build a `dist/` |
-| `npm run lint` | Ejecuta ESLint |
-| `npm run preview` | Sirve el build de producción localmente |
+| Comando           | Propósito                                |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Inicia el servidor de desarrollo con HMR |
+| `npm run build`   | Typecheck (`tsc -b`) y build a `dist/`   |
+| `npm run lint`    | Ejecuta ESLint                           |
+| `npm run preview` | Sirve el build de producción localmente  |
 
 Gestor de paquetes: **npm** (`package-lock.json`).
 
@@ -40,6 +40,7 @@ public/         # Assets estáticos
 ```
 
 Notas de implementación:
+
 - `verbatimModuleSyntax` está activado: usar `import type` para importaciones solo de tipo.
 - No hay `tailwind.config.js`; los tokens de tema y fuentes se definen en `src/index.css`.
 - No hay suite de tests instalada.

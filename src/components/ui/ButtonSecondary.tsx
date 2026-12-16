@@ -3,18 +3,20 @@ import cvFile from "../../assets/file/cv-leandro-lucas-garcia-kristeff-secoff.pd
 interface ButtonPrimaryProps {
   textBoton: string;
   colorText?: string;
+  classAddicional?: string;
 }
 
 export const ButtonSecondary = ({
   textBoton,
   colorText = "text-black",
+  classAddicional,
 }: ButtonPrimaryProps) => {
   return (
     <>
       <a
         href={cvFile}
         download="CV-Leandro-Garcia.pdf"
-        className={`group border-border ${colorText} m-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-10 py-3 text-base sm:m-0 sm:my-5 sm:max-w-62.5`}
+        className={`group border-border ${classAddicional} ${colorText} m-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border p-1 px-0.5 py-1 text-base sm:m-0 sm:my-5 sm:max-w-62.5`}
       >
         {textBoton}
         <svg
