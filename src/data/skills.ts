@@ -224,14 +224,14 @@ export const skills: skill[] = [
     id: 26,
     name: "GitHub",
     image: gitHub,
-    featured: false,
+    featured: true,
     category: "flujo-trabajo",
   },
   {
     id: 27,
     name: "GitLab",
     image: gitLab,
-    featured: false,
+    featured: true,
     category: "flujo-trabajo",
   },
   {
@@ -264,7 +264,7 @@ export const skills: skill[] = [
   },
 
   // Diseño
-  { id: 32, name: "Figma", image: figma, featured: false, category: "diseno" },
+  { id: 32, name: "Figma", image: figma, featured: true, category: "diseno" },
   {
     id: 33,
     name: "Adobe XD",
