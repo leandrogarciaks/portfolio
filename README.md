@@ -1,78 +1,49 @@
-# React + TypeScript + Vite
+# Leandro García Kristeff Secoff — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio personal de portfolio construido con React 19, TypeScript, Vite y Tailwind CSS v4.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript
+- Vite (servidor de desarrollo y build)
+- Tailwind CSS v4
+- Framer Motion (animaciones)
+- Embla Carousel
+- React Compiler (vía `babel-plugin-react-compiler`)
 
-## React Compiler
+## Comandos
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+| Comando | Propósito |
+|---------|-----------|
+| `npm run dev` | Inicia el servidor de desarrollo con HMR |
+| `npm run build` | Typecheck (`tsc -b`) y build a `dist/` |
+| `npm run lint` | Ejecuta ESLint |
+| `npm run preview` | Sirve el build de producción localmente |
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+Gestor de paquetes: **npm** (`package-lock.json`).
 
-## Expanding the ESLint configuration
+## Despliegue
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Al hacer push a la rama `staging`, GitHub Actions ejecuta CI: `npm ci`, `npm run build` (Node 22), y publica la carpeta `dist/` en GitHub Pages. `dist/` está en `.gitignore` y no se commitea.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estructura del proyecto
 
 ```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/
+  main.tsx      # Punto de entrada: monta <App /> en #root
+  App.tsx       # Shell: Navbar + secciones (hero, skills, proyectos, about-me, career-journey)
+  index.css     # Import de Tailwind, tokens @theme y fuentes (JetBrains Mono, Work Sans)
+  data/         # Contenido estático: skills, proyectos, experiencias, navegación
+  components/   # Componentes de UI reutilizables y componentes de sección
+  sections/     # Secciones de página
+public/         # Assets estáticos
 ```
+
+Notas de implementación:
+- `verbatimModuleSyntax` está activado: usar `import type` para importaciones solo de tipo.
+- No hay `tailwind.config.js`; los tokens de tema y fuentes se definen en `src/index.css`.
+- No hay suite de tests instalada.
+
+## Autor
+
+Leandro Lucas García Kristeff Secoff
