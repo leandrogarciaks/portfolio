@@ -1,19 +1,6 @@
-import { FieldCanvas } from "../../components/FieldCanvas";
 import { ButtonPrimary } from "../../components/ui/ButtonPrimary";
 import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 import { SocialLinks } from "../../components/ui/SocialLinks";
-
-const heroBackgroundConfig = {
-  pattern: "mesh" as const,
-  opacity: 0.65,
-  accent: "#bde85e",
-  lensRadius: 160,
-  density: 1.05,
-  amplitude: 1,
-  speed: 1,
-  repel: 1,
-  count: 1,
-};
 
 export const HeroSections = () => {
   return (
@@ -22,19 +9,6 @@ export const HeroSections = () => {
         id="hero"
         className="hero bg-charcoal flex min-h-[calc(100dvh-80px)] flex-col justify-between px-5"
       >
-        {/* Fondo animado */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, black 0%, black 40%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, black 0%, black 40%, transparent 100%)",
-          }}
-        >
-          <FieldCanvas config={heroBackgroundConfig} />
-        </div>
-
         <div className="relative z-10 flex min-h-[calc(100dvh-80px)] flex-col">
           <div className="status flex items-center gap-2 py-3.75">
             <span className="bg-lime h-2 w-2 shrink-0 animate-pulse rounded-full"></span>
@@ -67,7 +41,6 @@ export const HeroSections = () => {
               />
             </div>
           </div>
-          <hr />
           <div className="hero-bottom border-border/10 border-t">
             <div className="flex items-center justify-between gap-4 py-3.75">
               <div className="flex items-center gap-1.5">
@@ -89,26 +62,6 @@ export const HeroSections = () => {
                 <p className="text-muted-dark text-xs">
                   Buenos Aires, Argentina UTC-3
                 </p>
-              </div>
-              <div className="">
-                <button className="text-muted-dark flex cursor-pointer items-center gap-1.5 text-xs">
-                  Un poco de lo que hago
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="lucide lucide-arrow-down text-muted-dark size-4"
-                    aria-hidden="true"
-                    data-tsd-source="/src/components/portfolio/sections.tsx:19:214"
-                  >
-                    <path d="M12 5v14"></path>
-                    <path d="m19 12-7 7-7-7"></path>
-                  </svg>
-                </button>
               </div>
               <SocialLinks />
             </div>
