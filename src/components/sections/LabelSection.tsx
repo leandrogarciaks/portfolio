@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
+
 interface LabelSectionProps {
   numberSection: string;
   labelSection: string;
   labelColor: string;
-  title: string;
+  title: ReactNode;
   titleColor: string;
   subtitle?: string;
 }

@@ -1,3 +1,4 @@
+import { Footer } from "./components/footer/Footer";
 import { Navbar } from "./components/navbar/Navbar";
 import { skillCategories, skills } from "./data/skills";
 import { AboutMeSections } from "./sections/about-me/AboutMeSections";
@@ -18,6 +19,7 @@ export const App = () => {
         <AboutMeSections skills={skills} skillCategories={skillCategories} />
         <CareerJourneySection />
         <CertificationsSection />
+        <Footer />
       </main>
     </>
   );
