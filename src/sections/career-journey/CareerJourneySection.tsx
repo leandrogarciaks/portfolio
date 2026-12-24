@@ -8,7 +8,7 @@ import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 export const CareerJourneySection = () => {
   return (
     <section id="experiencia" className="journey scroll-mt-20 md:flex">
-      <div className="flex w-full flex-col justify-between px-5 py-10 md:w-1/2">
+      <div className="flex w-full flex-col justify-between px-5 py-10 md:ml-auto md:w-1/2 md:max-w-[48rem]">
         <div className="information">
           <LabelSection
             numberSection={"03"}
@@ -47,13 +47,18 @@ export const CareerJourneySection = () => {
         </div>
       </div>
 
-      <div className="work-experience-list development bg-soft-background w-full md:w-1/2">
-        {experiencesList.map(
-          (experience) =>
-            experience.category === "development" && (
-              <WorkExperienceItem key={experience.id} experience={experience} />
-            ),
-        )}
+      <div className="bg-soft-background w-full md:w-1/2">
+        <div className="work-experience-list development mr-auto w-full max-w-[48rem]">
+          {experiencesList.map(
+            (experience) =>
+              experience.category === "development" && (
+                <WorkExperienceItem
+                  key={experience.id}
+                  experience={experience}
+                />
+              ),
+          )}
+        </div>
       </div>
     </section>
   );

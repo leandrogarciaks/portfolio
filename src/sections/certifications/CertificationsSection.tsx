@@ -4,8 +4,8 @@ import { CertificationsItem } from "./CertificationsItem";
 
 export const CertificationsSection = () => {
   return (
-    <>
-      <section className="px-5">
+    <section>
+      <div className="app-container">
         <LabelSection
           numberSection={"04"}
           labelSection={"CERTIFICADOS Y CURSOS"}
@@ -25,7 +25,7 @@ export const CertificationsSection = () => {
             />
           ))}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };

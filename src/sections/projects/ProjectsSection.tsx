@@ -6,28 +6,30 @@ export const ProjectsSection = () => {
   return (
     <section
       id="proyectos"
-      className="border-border/50 scroll-mt-20 border-b px-5 py-10"
+      className="border-border/50 scroll-mt-20 border-b py-10"
     >
-      <LabelSection
-        numberSection={"01"}
-        labelSection={"TRABAJOS SELECCIONADOS"}
-        labelColor={"text-primary-text"}
-        title={"Algunos de mis trabajos"}
-        titleColor={"text-muted-dark"}
-        subtitle={
-          "Una selección de proyectos y experiencias de mi recorrido como desarrollador."
-        }
-        action={
-          <ActionButton
-            label="Explorar proyectos"
-            href="#"
-            icon="arrow-up-right"
-            variant="ghost"
-          />
-        }
-      />
+      <div className="app-container">
+        <LabelSection
+          numberSection={"01"}
+          labelSection={"TRABAJOS SELECCIONADOS"}
+          labelColor={"text-primary-text"}
+          title={"Algunos de mis trabajos"}
+          titleColor={"text-muted-dark"}
+          subtitle={
+            "Una selección de proyectos y experiencias de mi recorrido como desarrollador."
+          }
+          action={
+            <ActionButton
+              label="Explorar proyectos"
+              href="#"
+              icon="arrow-up-right"
+              variant="ghost"
+            />
+          }
+        />
 
-      <ProjectGrid />
+        <ProjectGrid />
+      </div>
     </section>
   );
 };

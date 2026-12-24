@@ -3,11 +3,13 @@
 > **Estado:** Aprobado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-24
-> **Objetivo:** Alinear la sección de proyectos con la referencia visual y resolver sus problemas de paginación, accesibilidad, semántica, datos y limpieza de código sin modificar sus anchos ni espaciados actuales.
+> **Objetivo:** Alinear la sección de proyectos con la referencia visual y resolver sus problemas de paginación, accesibilidad, semántica, datos y limpieza de código, manteniendo los espaciados internos actuales y estableciendo un ancho máximo global de 96rem para toda la app sin cambiar colores ni fondos full-bleed.
 
 ## Por qué existe esta especificación
 
-La auditoría `specs/audits/02-section-projects-audit.md` detectó que la sección de proyectos renderiza todos los proyectos sin paginación, expone controles sin acción o sin nombre accesible, tiene HTML inválido en los filtros compartidos y contiene errores de datos y código residual. Esta spec fija cómo corregir esos puntos reutilizando los botones existentes o creando un componente compartido, sin afectar Hero, Career Journey, Certifications ni la composición visual de About Me.
+La auditoría `specs/audits/02-section-projects-audit.md` detectó que la sección de proyectos renderiza todos los proyectos sin paginación, expone controles sin acción o sin nombre accesible, tiene HTML inválido en los filtros compartidos y contiene errores de datos y código residual. Esta spec fija cómo corregir esos puntos reutilizando los botones existentes o creando un componente compartido, sin afectar la composición visual de About Me.
+
+Además, se incorpora un requisito transversal de layout: todo el contenido de la app debe quedar dentro de un contenedor centrado de `96rem`, manteniendo los fondos y bordes de sección a ancho completo. Esta actualización reemplaza la restricción anterior de no modificar anchos.
 
 ## Alcance
 
@@ -38,13 +40,16 @@ La auditoría `specs/audits/02-section-projects-audit.md` detectó que la secci�
 - Eliminar la clase muerta `proyects` y unificar el borde inferior en `ProjectsSection` y `AboutMeSections`.
 - Actualizar las llamadas a `ProjectList`, `ProjectGrid`, `FilterButtons` y `LabelSection` afectadas por los nuevos contratos.
 - Mantener intactos los usos actuales de `ButtonPrimary`, `ButtonSecondary` y `buttonStyles.ts` en Hero, Career Journey y Certifications.
+- Aplicar un contenedor global centrado de `96rem` (`max-width: 96rem`, `padding-inline: 1.25rem`) a todo el contenido de Navbar, Hero, Projects, About Me, Career Journey, Certifications y Footer.
+- Mantener los fondos y bordes de sección a ancho completo del viewport, sin limitarlos al contenedor de `96rem`.
+- Alinear todas las secciones a los mismos bordes izquierdo y derecho sin modificar colores, tipografías, columnas ni gaps.
 
 **Fuera de alcance (para especificaciones futuras):**
 
 - Configurar React Router o crear la página de listado completo de proyectos.
 - Implementar la vista o modal de detalle del proyecto y conectar el botón de ojo.
 - Cambiar los textos de cabecera por los de la captura de referencia (`PROYECTOS SELECCIONADOS`, `Diseño convertido en código.`) ni eliminar el subtítulo actual.
-- Modificar anchos, `max-w`, columnas de la grilla, `gap-5` ni `py-3.75` de los filtros.
+- Modificar las columnas de la grilla, `gap-5` ni `py-3.75` de los filtros (el ancho máximo global se rige por el contenedor de `96rem` indicado en el alcance).
 - Agregar contador de proyectos restantes al botón `Ver más proyectos`.
 - Rediseñar Hero, About Me, Career Journey, Certifications o Footer más allá de los ajustes compartidos indicados.
 - Cambiar `ButtonPrimary` o `ButtonSecondary` en sus usos fuera de Proyectos.
@@ -131,11 +136,13 @@ interface ProjectCardProps {
 
 8. **Implementar la paginación progresiva.** En `ProjectGrid.tsx`, agregar estado `visibleCount` inicializado en `3`, reiniciarlo a `3` dentro del handler que cambia el filtro activo (sin `useEffect`) y filtrar con `filteredProjects.slice(0, visibleCount)`. Calcular `hasMore = filteredProjects.length > visibleCount`. Si `visibleCount < 6`, renderizar `ActionButton` con `label="Ver más proyectos"`, `icon="chevron-down"` y `variant="outline"` cuyo `onClick` actualice `visibleCount` a `Math.min(visibleCount + 3, 6, filteredProjects.length)`. Si `visibleCount >= 6` y `filteredProjects.length > 6`, renderizar el mismo componente con `href="#"`, `icon="arrow-up-right"` y `variant="outline"`. No renderizar ningún control cuando `hasMore` sea falso. Centrar el control debajo de la grilla con `mt-5 flex justify-center` y pasar a `FilterButtons` el `ariaLabel` de proyectos y el `iconClassName` compacto. Prueba manual: con `Todos` se ven 3 proyectos, se carga hasta 6 y luego aparece el enlace provisional; con `Magento 2` (7 proyectos) ocurre el mismo flujo; con un filtro de 4 o 5 proyectos el botón desaparece tras mostrar todos.
 
+9. **Alinear toda la app a 96rem.** En `src/index.css`, crear la utilidad `app-container` con `width: 100%`, `max-width: 96rem`, `margin-inline: auto` y `padding-inline: 1.25rem`. Aplicarla en `Navbar.tsx`, `HeroSections.tsx`, `ProjectsSection.tsx`, `AboutMeSections.tsx`, `CertificationsSection.tsx` y `Footer.tsx`. En `CareerJourneySection.tsx`, limitar la columna izquierda con `md:ml-auto md:w-1/2 md:max-w-[48rem]`, mantener el fondo `bg-soft-background` de la columna derecha a ancho completo y limitar su contenido interno con `mr-auto w-full max-w-[48rem]`; ajustar el padding horizontal de `.work-experience-list` a `1.25rem` para alinear el contenido. Mantener `border-b` y los fondos de sección a ancho completo. Prueba manual: a partir de 1536px todos los bloques de contenido comparten los mismos bordes izquierdo y derecho y no aparece scroll horizontal.
+
 ## Criterios de aceptación
 
 - [ ] `npm run build` finaliza sin errores de TypeScript ni de Vite.
 - [ ] `npm run lint` finaliza sin errores.
-- [ ] La sección de proyectos conserva `px-5 py-10`, `scroll-mt-20` y `border-b`, y la grilla conserva `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` y `gap-5`.
+- [ ] La sección de proyectos conserva `py-10`, `scroll-mt-20` y `border-b`, su contenido usa el contenedor `app-container` con `px-5`, y la grilla conserva `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` y `gap-5`.
 - [ ] La cabecera mantiene los textos `TRABAJOS SELECCIONADOS`, `Algunos de mis trabajos` y su subtítulo actual.
 - [ ] La cabecera muestra el enlace `Explorar proyectos` con `href="#"` y icono `arrow-up-right` a la derecha del título.
 - [ ] El label de `LabelSection` usa `font-mono` en todas las secciones.
@@ -167,7 +174,12 @@ interface ProjectCardProps {
 - [ ] Los textos `Task Manager`, `Shopping Cart`, `Aplicación de carrito de compras.`, `Web Page - Philip Morris` y `entradas` están corregidos.
 - [ ] `ButtonPrimary` y `ButtonSecondary` se renderizan sin cambios en Hero, Career Journey y Certifications.
 - [ ] No existe la clase `proyects` en `ProjectsSection.tsx` ni en `AboutMeSections.tsx`.
-- [ ] En 320px, 375px, 768px, 1024px y 1440px no hay scroll horizontal (`scrollWidth <= innerWidth`).
+- [ ] Toda la información de Navbar, Hero, Projects, About Me, Career Journey, Certifications y Footer se mantiene dentro de un contenedor centrado de `96rem`.
+- [ ] Los bordes izquierdos y derechos del contenido principal coinciden entre todas las secciones.
+- [ ] Los fondos y bordes de sección (`bg-charcoal`, `bg-soft-background`, `border-b`) permanecen a ancho completo del viewport.
+- [ ] Career Journey mantiene el fondo gris de su columna derecha a ancho completo y sus columnas alineadas al contenedor de `96rem`.
+- [ ] No se modificaron colores, tipografías, columnas ni gaps como parte del ajuste de ancho.
+- [ ] En 320px, 375px, 768px, 1024px, 1440px y 1920px no hay scroll horizontal (`scrollWidth <= innerWidth`).
 
 ## Decisiones
 
@@ -184,6 +196,7 @@ interface ProjectCardProps {
 - **Sí:** corregir las URLs reales de `Sole Perú` y `S-Collection Perú` aportadas por el usuario.
 - **Sí:** reiniciar `visibleCount` en el handler del filtro y no con un `useEffect`. Evita estado derivado y un render extra.
 - **Sí:** eliminar `proyects` y unificar `border-b` también en `AboutMeSections`. La clase es compartida y estaba muerta en ambas secciones.
+- **Sí:** incorporar un contenedor global de `96rem` centrado para toda la app manteniendo fondos full-bleed y sin cambios de color. El usuario lo solicitó explícitamente; reemplaza la restricción anterior de no modificar anchos.
 
 ## Riesgos
 
@@ -195,6 +208,7 @@ interface ProjectCardProps {
 | El recorte a 16:10 puede ocultar contenido de las capturas.                                        | Usar `object-top` para priorizar la cabecera de cada sitio y revisar visualmente las 15 tarjetas.                                 |
 | Los botones de acción más grandes pueden comprimir títulos largos en móvil.                        | Aplicar `min-w-0`, `gap-3` y `shrink-0` en la fila de título y verificar 320px y 375px.                                           |
 | Los enlaces provisionales `href="#"` desplazan la página al inicio.                                | Aceptado hasta implementar React Router; el destino se actualizará en la spec de rutas.                                           |
+| El contenedor global podría desalinear Career Journey por su fondo dividido.                       | Mantener el fondo de la columna derecha full-bleed y limitar el contenido de cada mitad a `48rem` para coincidir con los `96rem`. |
 
 ## Qué NO está en esta especificación
 
@@ -202,8 +216,8 @@ interface ProjectCardProps {
 - Vista o modal de detalle de proyecto y acción real del botón de ojo.
 - Cambio de textos de cabecera a los de la captura de referencia.
 - Contador de proyectos restantes en `Ver más proyectos`.
-- Cambios de anchos, paddings, columnas o gaps de la sección.
-- Rediseño de otras secciones más allá de los ajustes de `LabelSection`, `FilterButtons` y la limpieza de `proyects` en About Me.
+- Cambios de columnas, gaps o paddings internos de la sección más allá del contenedor global de `96rem` y la alineación horizontal indicada.
+- Rediseño de otras secciones más allá de los ajustes de `LabelSection`, `FilterButtons`, la limpieza de `proyects` en About Me y la alineación al contenedor global de `96rem`.
 - Modificación de `ButtonPrimary`, `ButtonSecondary` o sus usos en Hero, Career Journey y Certifications.
 - Nuevos proyectos, imágenes o propiedades del modelo `Project`.
 - Pruebas automatizadas o framework de tests.

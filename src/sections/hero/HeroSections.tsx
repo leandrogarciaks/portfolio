@@ -7,7 +7,7 @@ export const HeroSections = () => {
   return (
     <>
       <section id="inicio" className="hero bg-charcoal scroll-mt-20">
-        <div className="mx-auto flex min-h-[calc(100dvh-5rem)] w-full max-w-[90rem] flex-col px-5">
+        <div className="app-container flex min-h-[calc(100dvh-5rem)] flex-col">
           <div className="grid flex-1 grid-cols-1 content-center gap-8 py-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="flex flex-col items-start gap-4">
               <div className="flex items-center gap-2">
@@ -23,7 +23,7 @@ export const HeroSections = () => {
                 aria-label="Frontend Developer_"
                 className="text-dark-text font-mono text-4xl leading-[0.95] font-medium sm:text-6xl lg:text-7xl"
               >
-                <span className="block text-lime">Frontend</span>{" "}
+                <span className="text-lime block">Frontend</span>{" "}
                 <span className="block">
                   Developer<span className="text-lime">_</span>
                 </span>
