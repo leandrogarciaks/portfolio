@@ -5,7 +5,7 @@ import { Copyright } from "./Copyright";
 export const Footer = () => {
   return (
     <>
-      <div className="bg-charcoal text-dark-text">
+      <div id="contacto" className="bg-charcoal text-dark-text scroll-mt-20">
         <LabelSection
           numberSection={"05"}
           labelSection={"NUEVAS OPORTUNIDADES"}

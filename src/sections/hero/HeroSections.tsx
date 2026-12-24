@@ -6,8 +6,8 @@ export const HeroSections = () => {
   return (
     <>
       <section
-        id="hero"
-        className="hero bg-charcoal flex min-h-[calc(100dvh-80px)] flex-col justify-between px-5"
+        id="inicio"
+        className="hero bg-charcoal scroll-mt-20 flex min-h-[calc(100dvh-80px)] flex-col justify-between px-5"
       >
         <div className="relative z-10 flex min-h-[calc(100dvh-80px)] flex-col">
           <div className="status flex items-center gap-2 py-3.75">

@@ -6,7 +6,7 @@ import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 
 export const CareerJourneySection = () => {
   return (
-    <section className="journey md:flex">
+    <section id="experiencia" className="journey scroll-mt-20 md:flex">
       <div className="flex w-full flex-col justify-between px-5 py-10 md:w-1/2">
         <div className="information">
           <LabelSection

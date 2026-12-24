@@ -4,7 +4,10 @@ import { ProjectGrid } from "../../components/sections/proyect/ProjectGrid";
 export const ProjectsSection = () => {
   return (
     <>
-      <section className="proyects border-border/50 border border-b px-5 py-10">
+      <section
+        id="proyectos"
+        className="proyects border-border/50 scroll-mt-20 border border-b px-5 py-10"
+      >
         <LabelSection
           numberSection={"01"}
           labelSection={"TRABAJOS SELECCIONADOS"}
