@@ -16,16 +16,15 @@ import philipMorris from "../assets/projects/philip-morris.png";
 
 import type { SkillName } from "./skills";
 
-// Solo las tecnologías que querés como botones de filtro
-export const technologies = [
-  "React",
-  "Magento",
-  "JavaScript",
-  "Python",
-] as const satisfies readonly SkillName[];
+export const filters = [
+  { id: "Todos", label: "Todos" },
+  { id: "React", label: "React" },
+  { id: "Magento", label: "Magento 2" },
+  { id: "JavaScript", label: "JavaScript" },
+  { id: "Python", label: "Python" },
+] as const;
 
-export const filters = ["Todos", ...technologies] as const;
-export type Filter = (typeof filters)[number];
+export type Filter = (typeof filters)[number]["id"];
 
 export interface Project {
   id: number;
@@ -49,7 +48,7 @@ export const projects: Project[] = [
   },
   {
     id: 2,
-    title: "Task Manger",
+    title: "Task Manager",
     subtitle: "Aplicación de gestión de tareas.",
     image: taskManager,
     technologies: ["React", "JavaScript", "TypeScript", "Tailwind CSS"],
@@ -58,8 +57,8 @@ export const projects: Project[] = [
   },
   {
     id: 3,
-    title: "Shoppind Cart",
-    subtitle: "Aplicación de gestión de tareas.",
+    title: "Shopping Cart",
+    subtitle: "Aplicación de carrito de compras.",
     image: shoppingCart,
     technologies: [
       "React",
@@ -146,7 +145,7 @@ export const projects: Project[] = [
     image: solePe,
     technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
-    urlPageDemo: "https://www.kosiuko.com/",
+    urlPageDemo: "https://www.sole.com.pe/",
   },
   {
     id: 11,
@@ -156,7 +155,7 @@ export const projects: Project[] = [
     image: sCollectionPe,
     technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
-    urlPageDemo: "https://www.kosiuko.com/",
+    urlPageDemo: "https://scollection.com.pe/",
   },
   {
     id: 12,
@@ -191,9 +190,9 @@ export const projects: Project[] = [
   },
   {
     id: 15,
-    title: "Web Page - Philips Morris",
+    title: "Web Page - Philip Morris",
     subtitle:
-      "Home principal, con entrabas a juegos interactivos y promociones.",
+      "Home principal, con entradas a juegos interactivos y promociones.",
     image: philipMorris,
     technologies: ["HTML 5", "Sass", "JavaScript"],
     urlGitHub: "https://github.com/leandrogarciaks/philip-morris-desaphilip",
