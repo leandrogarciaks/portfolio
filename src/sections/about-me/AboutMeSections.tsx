@@ -1,27 +1,24 @@
 import { useState } from "react";
 import { LabelSection } from "../../components/sections/LabelSection";
-import { skillCategories } from "../../data/skills";
+import { skillCategories, skills } from "../../data/skills";
+import { ActionButton } from "../../components/ui/ActionButton";
 import { FilterButtons } from "../../components/ui/FilterButtons";
-import type { skill, SkillCategoryId } from "../../data/skills";
+import type { SkillCategoryId } from "../../data/skills";
 
-interface AboutMeSectionsProsps {
-  skillCategories: typeof skillCategories;
-  skills: skill[];
-}
+type ActiveSkillCategory = Exclude<SkillCategoryId, "all">;
 
-export const AboutMeSections = ({
-  skillCategories,
-  skills,
-}: AboutMeSectionsProsps) => {
+type FilterableSkillCategory = Extract<
+  (typeof skillCategories)[number],
+  { id: ActiveSkillCategory }
+>;
+
+const filterableSkillCategories = skillCategories.filter(
+  (category): category is FilterableSkillCategory => category.id !== "all",
+);
+
+export const AboutMeSections = () => {
   const [activeFilter, setActiveFilter] =
-    useState<SkillCategoryId>("interfaces");
-
-  const filteredSkills =
-    activeFilter === "all"
-      ? skills.filter((skill) => !skill.featured)
-      : skills.filter(
-          (skill) => !skill.featured && skill.category === activeFilter,
-        );
+    useState<ActiveSkillCategory>("interfaces");
 
   return (
     <>
@@ -37,35 +34,45 @@ export const AboutMeSections = ({
             title={"Desarrollo, aprendizaje y evolución"}
             labelSectionColor={"text-muted-dark"}
           />
-          <div className="flex flex-col justify-between gap-8 p-3.75 md:flex-row md:gap-5">
+          <div className="flex flex-col justify-between gap-8 md:flex-row md:gap-5">
             <div className="information w-full min-w-0 md:w-1/2">
-              <p className="sm:w-3/4">
-                Soy Leandro, <strong>desarrollador Frontend</strong> de Lanús,
-                Buenos Aires, con más de{" "}
-                <strong>
-                  7 años de experiencia en desarrollo web y e-commerce
-                </strong>
-                . A lo largo de mi trayectoria trabajé en el desarrollo y
-                mantenimiento de sitios web, participando en la creación de
-                interfaces y funcionalidades junto a equipos de diseño y
-                desarrollo
-              </p>
-              <br />
-              <p className="sm:w-3/4">
-                Me interesa seguir creciendo profesionalmente, especialmente en
-                el ecosistema <strong>React</strong>, explorar nuevas
-                tecnologías y participar en proyectos donde pueda aportar mi
-                experiencia y continuar aprendiendo.
-              </p>
+              <div className="flex flex-col gap-4">
+                <p className="sm:w-3/4">
+                  Soy Leandro, <strong>desarrollador Frontend</strong> de Lanús,
+                  Buenos Aires, con más de{" "}
+                  <strong>
+                    7 años de experiencia en desarrollo web y e-commerce
+                  </strong>
+                  . A lo largo de mi trayectoria trabajé en el desarrollo y
+                  mantenimiento de sitios web, participando en la creación de
+                  interfaces y funcionalidades junto a equipos de diseño y
+                  desarrollo
+                </p>
+                <p className="sm:w-3/4">
+                  Me interesa seguir creciendo profesionalmente, especialmente
+                  en el ecosistema <strong>React</strong>, explorar nuevas
+                  tecnologías y participar en proyectos donde pueda aportar mi
+                  experiencia y continuar aprendiendo.
+                </p>
+              </div>
               <div className="border-border/50 mt-4 border-t border-b py-2.5">
                 <p>
                   <strong>Licenciatura en Sistemas Informáticos</strong>
                 </p>
                 <span>Universidad Nacional de Lanús · En curso desde 2025</span>
               </div>
+              <ActionButton
+                label="Conocer mi perfil"
+                href="#"
+                icon="arrow-up-right"
+                variant="ghost"
+                classAddicional="mt-4"
+              />
             </div>
             <div className="tecnologies w-full min-w-0 md:w-1/2">
-              <h3>TECNOLOGÍAS PRINCIPALES</h3>
+              <h3 className="font-mono text-xs uppercase tracking-wide text-secondary-text">
+                TECNOLOGÍAS PRINCIPALES
+              </h3>
               <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {skills.map(
                   (skill) =>
@@ -74,36 +81,66 @@ export const AboutMeSections = ({
                         key={skill.id}
                         className="skill border-border/50 flex min-w-0 items-center gap-2 border-b px-2.5 py-2"
                       >
-                        <img src={skill.image} alt={skill.name} />
+                        <img
+                          src={skill.image}
+                          alt=""
+                          aria-hidden="true"
+                          className="size-5 shrink-0"
+                        />
                         <p className="min-w-0 break-words">{skill.name}</p>
                       </div>
                     ),
                 )}
               </div>
-              <h3>
+              <p className="text-secondary-text">
                 Otras tecnologías y herramientas con las que he trabajado
                 durante mi trayectoria laboral y academica.
-              </h3>
+              </p>
 
               <FilterButtons
-                filters={skillCategories.filter(
-                  (category) => category.id !== "all",
-                )}
+                filters={filterableSkillCategories}
                 activeFilter={activeFilter}
                 onChange={setActiveFilter}
                 ariaLabel="Filtrar tecnologías por categoría"
               />
 
-              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredSkills.map((skill) => (
-                  <div
-                    key={skill.id}
-                    className="border-border/50 flex min-w-0 gap-3"
-                  >
-                    <img src={skill.image} alt={skill.name} />
-                    <p className="min-w-0 break-words">{skill.name}</p>
-                  </div>
-                ))}
+              <div className="mt-2.5 grid">
+                {filterableSkillCategories.map((category) => {
+                  const isActive = activeFilter === category.id;
+
+                  return (
+                    <div
+                      key={category.id}
+                      aria-hidden={!isActive}
+                      className={`col-start-1 row-start-1 grid content-start grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
+                        isActive
+                          ? "visible opacity-100"
+                          : "invisible opacity-0 pointer-events-none"
+                      }`}
+                    >
+                      {skills
+                        .filter(
+                          (skill) =>
+                            !skill.featured &&
+                            skill.category === category.id,
+                        )
+                        .map((skill) => (
+                          <div
+                            key={skill.id}
+                            className="border-border/50 flex min-w-0 items-center gap-3"
+                          >
+                            <img
+                              src={skill.image}
+                              alt=""
+                              aria-hidden="true"
+                              className="size-5 shrink-0"
+                            />
+                            <p className="min-w-0 break-words">{skill.name}</p>
+                          </div>
+                        ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
