@@ -19,7 +19,12 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         <div className="project-title-row flex items-start justify-between gap-3">
           <h3 className="min-w-0 text-2xl font-bold">{project.title}</h3>
           <div className="content-button flex shrink-0 gap-2">
-            <button className="group/link cursor-pointer" title="Ver más info">
+            <button
+              type="button"
+              disabled
+              aria-label={`Ver más info de ${project.title} (próximamente)`}
+              className="group/link flex size-11 items-center justify-center disabled:cursor-not-allowed disabled:opacity-50"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -30,41 +35,42 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
                 strokeLinejoin="round"
                 className="lucide lucide-eye text-secondary-text group-hover/link:text-lime size-5 transition-all duration-300"
                 aria-hidden="true"
-                data-tsd-source="/src/components/portfolio/project-actions.tsx:18:15"
               >
                 <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path>
                 <circle cx="12" cy="12" r="3"></circle>
               </svg>
             </button>
-            <a
-              href={project.urlGitHub}
-              target="_blank"
-              className="group/link flex items-center"
-              title="Ver repositorio"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="lucide lucide-github text-secondary-text group-hover/link:text-lime size-5 transition-all duration-300"
-                aria-hidden="true"
-                data-tsd-source="/src/components/portfolio/project-actions.tsx:35:21"
+            {project.urlGitHub.trim() !== "" && (
+              <a
+                href={project.urlGitHub}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ver repositorio de ${project.title} en GitHub`}
+                className="group/link flex size-11 items-center justify-center"
               >
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-                <path d="M9 18c-4.51 2-5-2-7-2"></path>
-              </svg>
-            </a>
-
-            {project.urlPageDemo !== "" && (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="lucide lucide-github text-secondary-text group-hover/link:text-lime size-5 transition-all duration-300"
+                  aria-hidden="true"
+                >
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </a>
+            )}
+            {project.urlPageDemo.trim() !== "" && (
               <a
                 href={project.urlPageDemo}
                 target="_blank"
-                className="group/link flex items-center"
-                title="Ver Demo"
+                rel="noopener noreferrer"
+                aria-label={`Ver demo de ${project.title}`}
+                className="group/link flex size-11 items-center justify-center"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -76,7 +82,6 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
                   strokeLinejoin="round"
                   className="lucide lucide-external-link text-secondary-text group-hover/link:text-lime size-5 transition-all duration-300"
                   aria-hidden="true"
-                  data-tsd-source="/src/components/portfolio/project-actions.tsx:35:21"
                 >
                   <path d="M15 3h6v6"></path>
                   <path d="M10 14 21 3"></path>
