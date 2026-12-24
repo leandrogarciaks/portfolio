@@ -34,9 +34,9 @@ export const AboutMeSections = () => {
             title={"Desarrollo, aprendizaje y evolución"}
             labelSectionColor={"text-muted-dark"}
           />
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:gap-5">
-            <div className="information w-full min-w-0 md:w-1/2">
-              <div className="flex flex-col gap-4">
+          <div className="mt-6 grid grid-cols-1 items-start gap-8 md:mt-8 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
+            <div className="information w-full min-w-0">
+              <div className="flex flex-col gap-5">
                 <p className="sm:w-3/4">
                   Soy Leandro, <strong>desarrollador Frontend</strong> de Lanús,
                   Buenos Aires, con más de{" "}
@@ -55,7 +55,7 @@ export const AboutMeSections = () => {
                   experiencia y continuar aprendiendo.
                 </p>
               </div>
-              <div className="border-border/50 mt-4 border-t border-b py-2.5">
+              <div className="border-border/50 mt-6 border-t border-b py-2.5">
                 <p>
                   <strong>Licenciatura en Sistemas Informáticos</strong>
                 </p>
@@ -66,14 +66,14 @@ export const AboutMeSections = () => {
                 href="#"
                 icon="arrow-up-right"
                 variant="ghost"
-                classAddicional="mt-4"
+                classAddicional="mt-5"
               />
             </div>
-            <div className="tecnologies w-full min-w-0 md:w-1/2">
+            <div className="tecnologies w-full min-w-0">
               <h3 className="font-mono text-xs uppercase tracking-wide text-secondary-text">
                 TECNOLOGÍAS PRINCIPALES
               </h3>
-              <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
                 {skills.map(
                   (skill) =>
                     skill.featured && (
@@ -92,7 +92,7 @@ export const AboutMeSections = () => {
                     ),
                 )}
               </div>
-              <p className="text-secondary-text">
+              <p className="mt-6 text-secondary-text">
                 Otras tecnologías y herramientas con las que he trabajado
                 durante mi trayectoria laboral y academica.
               </p>
@@ -104,7 +104,7 @@ export const AboutMeSections = () => {
                 ariaLabel="Filtrar tecnologías por categoría"
               />
 
-              <div className="mt-2.5 grid">
+              <div className="mt-3 grid">
                 {filterableSkillCategories.map((category) => {
                   const isActive = activeFilter === category.id;
 
@@ -112,7 +112,7 @@ export const AboutMeSections = () => {
                     <div
                       key={category.id}
                       aria-hidden={!isActive}
-                      className={`col-start-1 row-start-1 grid content-start grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
+                      className={`col-start-1 row-start-1 grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
                         isActive
                           ? "visible opacity-100"
                           : "invisible opacity-0 pointer-events-none"
