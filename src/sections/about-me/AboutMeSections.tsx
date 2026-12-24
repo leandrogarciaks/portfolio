@@ -27,7 +27,7 @@ export const AboutMeSections = ({
     <>
       <section
         id="sobre-mi"
-        className="proyects border-border/50 scroll-mt-20 border border-b px-5 py-10"
+        className="border-border/50 scroll-mt-20 border-b px-5 py-10"
       >
         <LabelSection
           numberSection={"02"}

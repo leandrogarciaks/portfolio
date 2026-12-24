@@ -1,26 +1,33 @@
 import { LabelSection } from "../../components/sections/LabelSection";
 import { ProjectGrid } from "../../components/sections/proyect/ProjectGrid";
+import { ActionButton } from "../../components/ui/ActionButton";
 
 export const ProjectsSection = () => {
   return (
-    <>
-      <section
-        id="proyectos"
-        className="proyects border-border/50 scroll-mt-20 border border-b px-5 py-10"
-      >
-        <LabelSection
-          numberSection={"01"}
-          labelSection={"TRABAJOS SELECCIONADOS"}
-          labelColor={"text-primary-text"}
-          title={"Algunos de mis trabajos"}
-          titleColor={"text-muted-dark"}
-          subtitle={
-            "Una selección de proyectos y experiencias de mi recorrido como desarrollador."
-          }
-        />
+    <section
+      id="proyectos"
+      className="border-border/50 scroll-mt-20 border-b px-5 py-10"
+    >
+      <LabelSection
+        numberSection={"01"}
+        labelSection={"TRABAJOS SELECCIONADOS"}
+        labelColor={"text-primary-text"}
+        title={"Algunos de mis trabajos"}
+        titleColor={"text-muted-dark"}
+        subtitle={
+          "Una selección de proyectos y experiencias de mi recorrido como desarrollador."
+        }
+        action={
+          <ActionButton
+            label="Explorar proyectos"
+            href="#"
+            icon="arrow-up-right"
+            variant="ghost"
+          />
+        }
+      />
 
-        <ProjectGrid />
-      </section>
-    </>
+      <ProjectGrid />
+    </section>
   );
 };
