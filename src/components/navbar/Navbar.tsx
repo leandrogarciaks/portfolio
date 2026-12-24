@@ -1,20 +1,20 @@
 import { navigationLinks } from "../../data/navigation";
 import { DesktopMenu } from "./DesktopMenu";
 import { MobileMenu } from "./MobileMenu";
+
 export const Navbar = () => {
   return (
-    <>
-      <nav className="bg-charcoal text-dark-text border-b-border/10 sticky top-0 z-50 w-full border-b px-5 py-5 sm:py-5">
-        <div className="flex items-center justify-between">
-          <div className="image-logo">
-            <h3>
-              Leandro.<span className="text-lime font-bold">Frontend</span>
-            </h3>
-          </div>
-          <DesktopMenu links={navigationLinks} />
-          <MobileMenu links={navigationLinks} />
-        </div>
-      </nav>
-    </>
+    <nav className="bg-charcoal text-dark-text border-b-border/10 sticky top-0 z-50 w-full border-b">
+      <div className="mx-auto flex h-20 w-full max-w-[75rem] items-center justify-between px-5">
+        <a
+          href="#inicio"
+          className="text-dark-text focus-visible:outline-focus font-mono text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          Leandro<span className="text-lime">.dev</span>
+        </a>
+        <DesktopMenu links={navigationLinks} />
+        <MobileMenu links={navigationLinks} />
+      </div>
+    </nav>
   );
 };
