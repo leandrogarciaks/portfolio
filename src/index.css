@@ -66,15 +66,6 @@ xl (1280px)
   display: none;
 }
 
-.menu-toggle {
-  position: relative;
-  z-index: 1001;
-  background: transparent;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
-}
-
 .mobile-overlay {
   position: fixed;
   inset: 0;

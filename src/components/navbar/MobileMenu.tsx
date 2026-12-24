@@ -58,7 +58,6 @@ export const MobileMenu = ({ links }: mobileMenuProps) => {
               strokeLinejoin="round"
               className="lucide lucide-menu"
               aria-hidden="true"
-              data-tsd-source="/src/components/portfolio/shell.tsx:9:705"
             >
               <path d="M4 5h16"></path>
               <path d="M4 12h16"></path>
@@ -77,7 +76,6 @@ export const MobileMenu = ({ links }: mobileMenuProps) => {
               strokeLinejoin="round"
               className="lucide lucide-x"
               aria-hidden="true"
-              data-tsd-source="/src/components/portfolio/shell.tsx:9:700"
             >
               <path d="M18 6 6 18"></path>
               <path d="m6 6 12 12"></path>

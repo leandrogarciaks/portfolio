@@ -19,7 +19,6 @@ export const ButtonPrimary = ({ textBoton }: ButtonPrimaryProps) => {
           strokeLinejoin="round"
           className="lucide lucide-arrow-up-right transition-all duration-300 group-hover:rotate-45"
           aria-hidden="true"
-          data-tsd-source="/src/components/portfolio/sections.tsx:18:111"
         >
           <path d="M7 7h10v10"></path>
           <path d="M7 17 17 7"></path>

@@ -31,7 +31,6 @@ export const ButtonSecondary = ({
           strokeLinejoin="round"
           className="lucide lucide-arrow-right transition-all duration-300 group-hover:translate-y-1"
           aria-hidden="true"
-          data-tsd-source="/src/components/portfolio/sections.tsx:19:214"
         >
           <path d="M12 5v14"></path>
           <path d="m19 12-7 7-7-7"></path>

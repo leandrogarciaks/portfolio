@@ -6,7 +6,6 @@ import { CareerJourneySection } from "./sections/career-journey/CareerJourneySec
 import { CertificationsSection } from "./sections/certifications/CertificationsSection";
 import { HeroSections } from "./sections/hero/HeroSections";
 import { ProjectsSection } from "./sections/projects/ProjectsSection";
-/* import { SkillsSections } from "./sections/skills/SkillsSections"; */
 
 export const App = () => {
   return (
@@ -14,7 +13,6 @@ export const App = () => {
       <Navbar />
       <main>
         <HeroSections />
-        {/* <SkillsSections skills={skills.filter((skill) => skill.featured)} /> */}
         <ProjectsSection />
         <AboutMeSections skills={skills} skillCategories={skillCategories} />
         <CareerJourneySection />
