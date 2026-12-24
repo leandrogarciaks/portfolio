@@ -15,7 +15,7 @@ export const CareerJourneySection = () => {
             labelSection={"MI CAMINO RECORRIDO"}
             labelColor={"text-primary-text"}
             title={"Experiencia laboral."}
-            titleColor={"text-muted-dark"}
+            labelSectionColor={"text-muted-dark"}
           />
           <p>
             Cada equipo me dejó una herramienta nueva; cada proyecto, un

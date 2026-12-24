@@ -17,7 +17,7 @@ export const Footer = () => {
                 <strong className="text-lime">oportunidad laboral</strong>?
               </>
             }
-            titleColor={"text-muted-dark"}
+            labelSectionColor={"text-muted-dark"}
           />
           <div className="flex">
             <div className="text-copy">

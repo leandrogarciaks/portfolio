@@ -35,7 +35,7 @@ export const AboutMeSections = ({
             labelSection={"UN POCO SOBRE MI"}
             labelColor={"text-primary-text"}
             title={"Desarrollo, aprendizaje y evolución"}
-            titleColor={"text-muted-dark"}
+            labelSectionColor={"text-muted-dark"}
           />
           <div className="flex flex-col justify-between gap-8 p-3.75 md:flex-row md:gap-5">
             <div className="information w-full min-w-0 md:w-1/2">
