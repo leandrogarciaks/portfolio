@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { filters, projects, type Filter } from "../../../data/projects";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectList } from "./ProjectList";
 import { FilterButtons } from "../../ui/FilterButtons";
 import { skills } from "../../../data/skills";
 
@@ -27,9 +27,7 @@ export const ProjectGrid = () => {
         images={skillImages}
         count={projects.length}
       />
-      <div className="project-grid grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <ProjectCard projects={filteredProjects} />
-      </div>
+      <ProjectList projects={filteredProjects} />
     </>
   );
 };
