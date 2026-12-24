@@ -36,8 +36,8 @@ export const AboutMeSections = ({
           title={"Desarrollo, aprendizaje y evolución"}
           titleColor={"text-muted-dark"}
         />
-        <div className="flex justify-between gap-5 p-3.75">
-          <div className="information w-1/2">
+        <div className="flex flex-col justify-between gap-8 p-3.75 md:flex-row md:gap-5">
+          <div className="information w-full min-w-0 md:w-1/2">
             <p className="sm:w-3/4">
               Soy Leandro, <strong>desarrollador Frontend</strong> de Lanús,
               Buenos Aires, con más de{" "}
@@ -63,18 +63,18 @@ export const AboutMeSections = ({
               <span>Universidad Nacional de Lanús · En curso desde 2025</span>
             </div>
           </div>
-          <div className="tecnologies w-1/2">
+          <div className="tecnologies w-full min-w-0 md:w-1/2">
             <h3>TECNOLOGÍAS PRINCIPALES</h3>
-            <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+            <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {skills.map(
                 (skill) =>
                   skill.featured && (
                     <div
                       key={skill.id}
-                      className="skill border-border/50 flex items-center gap-2 border-b px-2.5 py-2"
+                      className="skill border-border/50 flex min-w-0 items-center gap-2 border-b px-2.5 py-2"
                     >
                       <img src={skill.image} alt={skill.name} />
-                      <p>{skill.name}</p>
+                      <p className="min-w-0 break-words">{skill.name}</p>
                     </div>
                   ),
               )}
@@ -92,11 +92,14 @@ export const AboutMeSections = ({
               onChange={setActiveFilter}
             />
 
-            <div className="mt-2.5 grid grid-cols-6 gap-2.5">
+            <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredSkills.map((skill) => (
-                <div key={skill.id} className="border-border/50 flex gap-3">
+                <div
+                  key={skill.id}
+                  className="border-border/50 flex min-w-0 gap-3"
+                >
                   <img src={skill.image} alt={skill.name} />
-                  <p>{skill.name}</p>
+                  <p className="min-w-0 break-words">{skill.name}</p>
                 </div>
               ))}
             </div>

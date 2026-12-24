@@ -17,7 +17,7 @@ export const CertificationsSection = () => {
           }
         />
 
-        <div className="certification-content grid w-full grid-cols-2 gap-[10px] sm:grid-cols-3 xl:grid-cols-4">
+        <div className="certification-content grid w-full grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {certifications.map((certification) => (
             <CertificationsItem
               key={certification.id}

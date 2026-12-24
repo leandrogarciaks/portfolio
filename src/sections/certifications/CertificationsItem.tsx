@@ -10,16 +10,16 @@ export const CertificationsItem = ({
 }: CertificationsItemProps) => {
   return (
     <>
-      <div className="certification flex items-center justify-between border-t border-[#ccc] py-5">
-        <div className="information">
-          <p>
+      <div className="certification flex flex-col items-start gap-3 border-t border-[#ccc] py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="information min-w-0">
+          <p className="break-words">
             <strong>{certification.title}</strong>
           </p>
-          <span className="color-muted-dark text-xs">
+          <span className="color-muted-dark text-xs break-words">
             {certification.institution} · {certification.instructor}
           </span>
         </div>
-        <div className="action text-right">
+        <div className="action w-full text-left sm:w-auto sm:text-right">
           <div className="date">{certification.year}</div>
           <ButtonSecondary
             textBoton="Ver certificado"
