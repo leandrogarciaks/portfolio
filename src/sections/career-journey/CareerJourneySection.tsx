@@ -2,6 +2,7 @@ import { LabelSection } from "../../components/sections/LabelSection";
 import "./CareerJourneySection.css";
 import { WorkExperienceItem } from "./WorkExperienceItem";
 import { experiencesList } from "../../data/experiences";
+import { cvDownload } from "../../data/contact";
 import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 
 export const CareerJourneySection = () => {
@@ -20,7 +21,12 @@ export const CareerJourneySection = () => {
             Cada equipo me dejó una herramienta nueva; cada proyecto, un
             problema real que resolver.
           </p>
-          <ButtonSecondary textBoton={"Descargar CV"} />
+          <ButtonSecondary
+            textBoton={"Descargar CV"}
+            href={cvDownload.href}
+            download={cvDownload.downloadName}
+            theme="light"
+          />
         </div>
         <div className="additional hidden md:block">
           <p className="pb-2">

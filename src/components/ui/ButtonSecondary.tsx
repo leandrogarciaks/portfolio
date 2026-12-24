@@ -1,41 +1,69 @@
-import cvFile from "../../assets/file/cv-leandro-lucas-garcia-kristeff-secoff.pdf";
+import {
+  buttonBase,
+  buttonSecondaryDisabled,
+  buttonSecondaryThemes,
+} from "./buttonStyles";
+import type { ButtonSecondaryTheme } from "./buttonStyles";
 
-interface ButtonPrimaryProps {
+interface ButtonSecondaryProps {
   textBoton: string;
-  colorText?: string;
+  href?: string;
+  download?: string;
+  external?: boolean;
+  theme: ButtonSecondaryTheme;
   classAddicional?: string;
 }
 
 export const ButtonSecondary = ({
   textBoton,
-  colorText = "text-black",
+  href,
+  download,
+  external = false,
+  theme,
   classAddicional,
-}: ButtonPrimaryProps) => {
-  return (
+}: ButtonSecondaryProps) => {
+  const content = (
     <>
-      <a
-        href={cvFile}
-        download="CV-Leandro-Garcia.pdf"
-        className={`group border-border ${classAddicional} ${colorText} m-auto flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border p-1 px-0.5 py-1 text-base sm:m-0 sm:my-5 sm:max-w-62.5`}
+      {textBoton}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-arrow-right transition-all duration-300 group-hover:translate-y-1"
+        aria-hidden="true"
       >
-        {textBoton}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="lucide lucide-arrow-right transition-all duration-300 group-hover:translate-y-1"
-          aria-hidden="true"
-        >
-          <path d="M12 5v14"></path>
-          <path d="m19 12-7 7-7-7"></path>
-        </svg>
-      </a>
+        <path d="M12 5v14"></path>
+        <path d="m19 12-7 7-7-7"></path>
+      </svg>
     </>
+  );
+
+  if (!href) {
+    return (
+      <span
+        aria-disabled="true"
+        className={`${buttonBase} ${buttonSecondaryDisabled} ${classAddicional ?? ""}`}
+      >
+        {content}
+      </span>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      download={download}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className={`group ${buttonBase} ${buttonSecondaryThemes[theme]} cursor-pointer ${classAddicional ?? ""}`}
+    >
+      {content}
+    </a>
   );
 };

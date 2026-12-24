@@ -1,3 +1,4 @@
+import { cvDownload } from "../../data/contact";
 import { ButtonPrimary } from "../../components/ui/ButtonPrimary";
 import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 import { SocialLinks } from "../../components/ui/SocialLinks";
@@ -34,10 +35,12 @@ export const HeroSections = () => {
               cada proyecto.
             </p>
             <div className="button-cta flex flex-col gap-5 sm:flex-row">
-              <ButtonPrimary textBoton={"Ver proyectos"} />
+              <ButtonPrimary textBoton={"Ver proyectos"} href="#proyectos" />
               <ButtonSecondary
                 textBoton={"Descargar CV"}
-                colorText="text-white"
+                href={cvDownload.href}
+                download={cvDownload.downloadName}
+                theme="dark"
               />
             </div>
           </div>

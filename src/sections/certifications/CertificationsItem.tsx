@@ -23,6 +23,9 @@ export const CertificationsItem = ({
           <div className="date">{certification.year}</div>
           <ButtonSecondary
             textBoton="Ver certificado"
+            href={certification.certificateUrl ?? undefined}
+            external={certification.certificateUrl !== null}
+            theme="light"
             classAddicional={"text-xs"}
           />
         </div>
