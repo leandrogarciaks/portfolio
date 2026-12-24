@@ -9,16 +9,16 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
     <li>
       <article className="group/card project-card flex flex-col gap-5">
-        <div className="project-image border-border overflow-hidden rounded-2xl border">
+        <div className="project-image aspect-[16/10] overflow-hidden rounded-2xl border border-border">
           <img
-            className="h-full w-full rounded-2xl object-cover transition-transform duration-300 ease-out group-hover/card:scale-105"
+            className="h-full w-full rounded-2xl object-cover object-top transition-transform duration-300 ease-out group-hover/card:scale-105"
             src={project.image}
             alt=""
           />
         </div>
-        <div className="project-title-row flex justify-between">
-          <h3 className="text-2xl font-bold">{project.title}</h3>
-          <div className="content-button flex gap-2">
+        <div className="project-title-row flex items-start justify-between gap-3">
+          <h3 className="min-w-0 text-2xl font-bold">{project.title}</h3>
+          <div className="content-button flex shrink-0 gap-2">
             <button className="group/link cursor-pointer" title="Ver más info">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -95,17 +95,18 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
 
             return (
               <span
-                key={skill?.id}
+                key={skill?.id ?? technologie}
                 className="border-border flex w-max items-center gap-1 rounded-sm border px-3 py-1 text-xs"
               >
                 {skill && (
                   <img
-                    src={skill?.image}
-                    alt={skill?.name}
+                    src={skill.image}
+                    alt=""
+                    aria-hidden="true"
                     className="size-4"
                   />
                 )}
-                {skill?.name}
+                {skill?.name ?? technologie}
               </span>
             );
           })}
