@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { LabelSection } from "../../components/sections/LabelSection";
+import type { SectionId } from "../../data/navigation";
 import { skillCategories, skills } from "../../data/skills";
 import { ActionButton } from "../../components/ui/ActionButton";
 import { FilterButtons } from "../../components/ui/FilterButtons";
@@ -17,14 +18,16 @@ const filterableSkillCategories = skillCategories.filter(
 );
 
 export const AboutMeSections = () => {
+  const sectionId: SectionId = "sobre-mi";
   const [activeFilter, setActiveFilter] =
     useState<ActiveSkillCategory>("interfaces");
 
   return (
     <>
       <section
-        id="sobre-mi"
-        className="border-border/50 bg-warm-white scroll-mt-20 border-b py-10"
+        id={sectionId}
+        tabIndex={-1}
+        className="border-border/50 bg-warm-white scroll-mt-20 border-b py-10 focus:outline-none"
       >
         <div className="app-container">
           <LabelSection

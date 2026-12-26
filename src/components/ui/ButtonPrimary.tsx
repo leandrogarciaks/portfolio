@@ -1,19 +1,23 @@
+import type { MouseEventHandler } from "react";
 import { buttonBase } from "./buttonStyles";
 
 interface ButtonPrimaryProps {
   textBoton: string;
   href: string;
   classAddicional?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
 export const ButtonPrimary = ({
   textBoton,
   href,
   classAddicional,
+  onClick,
 }: ButtonPrimaryProps) => {
   return (
     <a
       href={href}
+      onClick={onClick}
       className={`group ${buttonBase} bg-lime text-charcoal hover:bg-lime/80 cursor-pointer ${classAddicional ?? ""}`}
     >
       {textBoton}

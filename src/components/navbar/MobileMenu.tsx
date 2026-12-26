@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
-import type { navigationLink } from "../../data/navigation";
+import type { KeyboardEvent, MouseEvent } from "react";
+import type { NavigationLink, SectionId } from "../../data/navigation";
+import { handleSectionLinkClick } from "../../lib/sectionNavigation";
 import { AnimatePresence, motion } from "motion/react";
 
 interface mobileMenuProps {
-  links: navigationLink[];
+  links: NavigationLink[];
 }
 
 const menuVariants = {
@@ -56,8 +57,14 @@ export const MobileMenu = ({ links }: mobileMenuProps) => {
   const unlockScroll = () => {
     if (!previousOverflowRef.current) return;
 
-    document.documentElement.style.overflow = previousOverflowRef.current.html;
-    document.body.style.overflow = previousOverflowRef.current.body;
+    document.documentElement.style.setProperty(
+      "overflow",
+      previousOverflowRef.current.html,
+    );
+    document.body.style.setProperty(
+      "overflow",
+      previousOverflowRef.current.body,
+    );
     previousOverflowRef.current = null;
   };
 
@@ -72,9 +79,13 @@ export const MobileMenu = ({ links }: mobileMenuProps) => {
     menuButtonRef.current?.focus();
   };
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: SectionId,
+  ) => {
     unlockScroll();
     setIsActive(false);
+    handleSectionLinkClick(event, sectionId);
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -167,10 +178,12 @@ export const MobileMenu = ({ links }: mobileMenuProps) => {
               </button>
               <motion.ul className="flex list-none flex-col items-center gap-8 p-0">
                 {links.map((link) => (
-                  <motion.li key={link.url} variants={itemVariants}>
+                  <motion.li key={link.path} variants={itemVariants}>
                     <a
-                      href={link.url}
-                      onClick={handleLinkClick}
+                      href={link.path}
+                      onClick={(event) =>
+                        handleLinkClick(event, link.sectionId)
+                      }
                       className="text-dark-text hover:text-lime focus-visible:outline-focus rounded-sm text-3xl font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4"
                     >
                       {link.name}

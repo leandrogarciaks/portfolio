@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { navigateToSection } from "../../lib/sectionNavigation";
 
 export const BackToTopButton = () => {
   const [isVisible, setIsVisible] = useState(() => window.scrollY > 400);
@@ -16,14 +17,7 @@ export const BackToTopButton = () => {
   }, []);
 
   const handleBackToTop = () => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    navigateToSection("inicio", { history: "push", behavior: "smooth" });
   };
 
   return (

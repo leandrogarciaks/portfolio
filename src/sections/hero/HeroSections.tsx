@@ -1,12 +1,21 @@
 import { cvDownload } from "../../data/contact";
+import { sectionPaths } from "../../data/navigation";
+import type { SectionId } from "../../data/navigation";
+import { handleSectionLinkClick } from "../../lib/sectionNavigation";
 import { ButtonPrimary } from "../../components/ui/ButtonPrimary";
 import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 import { SocialLinks } from "../../components/ui/SocialLinks";
 
 export const HeroSections = () => {
+  const sectionId: SectionId = "inicio";
+
   return (
     <>
-      <section id="inicio" className="hero bg-charcoal scroll-mt-20">
+      <section
+        id={sectionId}
+        tabIndex={-1}
+        className="hero bg-charcoal scroll-mt-20 focus:outline-none"
+      >
         <div className="app-container flex min-h-[calc(100dvh-5rem)] flex-col">
           <div className="grid flex-1 grid-cols-1 content-center gap-8 py-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="flex flex-col items-start gap-4">
@@ -42,7 +51,13 @@ export const HeroSections = () => {
                 cada proyecto.
               </p>
               <div className="flex w-full flex-col gap-5 sm:flex-row">
-                <ButtonPrimary textBoton={"Ver proyectos"} href="#proyectos" />
+                <ButtonPrimary
+                  textBoton={"Ver proyectos"}
+                  href={sectionPaths.proyectos}
+                  onClick={(event) =>
+                    handleSectionLinkClick(event, "proyectos")
+                  }
+                />
                 <ButtonSecondary
                   textBoton={"Descargar CV"}
                   href={cvDownload.href}

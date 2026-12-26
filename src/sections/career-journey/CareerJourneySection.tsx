@@ -1,13 +1,20 @@
 import { LabelSection } from "../../components/sections/LabelSection";
 import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 import { cvDownload } from "../../data/contact";
+import type { SectionId } from "../../data/navigation";
 import { experiencesList } from "../../data/experiences";
 import { CertificationsColumn } from "../certifications/CertificationsColumn";
 import { WorkExperienceItem } from "./WorkExperienceItem";
 
 export const CareerJourneySection = () => {
+  const sectionId: SectionId = "experiencia";
+
   return (
-    <section id="experiencia" className="scroll-mt-20 py-10">
+    <section
+      id={sectionId}
+      tabIndex={-1}
+      className="scroll-mt-20 py-10 focus:outline-none"
+    >
       <div className="app-container">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="min-w-0">
