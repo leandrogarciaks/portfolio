@@ -4,16 +4,15 @@ import { Copyright } from "./Copyright";
 
 export const Footer = () => {
   return (
-    <>
-      <div id="contacto" className="bg-charcoal text-dark-text scroll-mt-20">
-        <div className="app-container">
-          <div className="flex">
-            <ContactInfo />
-            <ContactForm />
-          </div>
-          <Copyright />
-        </div>
+    <footer
+      id="contacto"
+      className="scroll-mt-20 bg-charcoal text-dark-text"
+    >
+      <div className="app-container grid grid-cols-1 gap-10 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
+        <ContactInfo />
+        <ContactForm />
       </div>
-    </>
+      <Copyright />
+    </footer>
   );
 };
