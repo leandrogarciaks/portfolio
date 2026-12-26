@@ -9,22 +9,17 @@ export const Footer = () => {
         <div className="app-container">
           <LabelSection
             numberSection={"05"}
-            labelSection={"NUEVAS OPORTUNIDADES"}
+            labelSection={"CONTACTO"}
             labelColor={"text-lime"}
-            title={
-              <>
-                ¿Hablamos sobre una{" "}
-                <strong className="text-lime">oportunidad laboral</strong>?
-              </>
-            }
+            title={<>¿Hablamos?</>}
             labelSectionColor={"text-muted-dark"}
           />
           <div className="flex">
             <div className="text-copy">
               <p>
-                Estoy abierto a nuevas oportunidades profesionales, proyectos en
-                equipo y desafíos que me permitan seguir creciendo y aportando
-                experiencia.
+                Estoy abierto a nuevas oportunidades y propuestas laborales. Si
+                te interesa mi perfil o querés conocer un poco más sobre mi
+                trabajo, podés escribirme.
               </p>
             </div>
             <div className="form-content">
