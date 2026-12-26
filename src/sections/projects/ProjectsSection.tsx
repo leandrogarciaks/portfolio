@@ -25,7 +25,6 @@ export const ProjectsSection = () => {
           action={
             <ActionButton
               label="Explorar proyectos"
-              href="#"
               icon="arrow-up-right"
               variant="ghost"
             />

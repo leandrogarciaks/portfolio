@@ -66,7 +66,6 @@ export const AboutMeSections = () => {
               </div>
               <ActionButton
                 label="Conocer mi perfil"
-                href="#"
                 icon="arrow-up-right"
                 variant="ghost"
                 classAddicional="mt-5"

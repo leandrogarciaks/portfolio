@@ -1,4 +1,8 @@
-import { actionButtonBase, actionButtonVariants } from "./buttonStyles";
+import {
+  actionButtonBase,
+  actionButtonDisabled,
+  actionButtonVariants,
+} from "./buttonStyles";
 
 interface ActionButtonProps {
   label: string;
@@ -17,7 +21,7 @@ export const ActionButton = ({
   variant = "ghost",
   classAddicional,
 }: ActionButtonProps) => {
-  const className = `group ${actionButtonBase} ${actionButtonVariants[variant]} ${classAddicional ?? ""}`;
+  const className = `group ${actionButtonBase} ${actionButtonVariants[variant]} cursor-pointer ${classAddicional ?? ""}`;
 
   const content = (
     <>
@@ -64,9 +68,20 @@ export const ActionButton = ({
     );
   }
 
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={className}>
+        {content}
+      </button>
+    );
+  }
+
   return (
-    <button type="button" onClick={onClick} className={className}>
+    <span
+      aria-disabled="true"
+      className={`${actionButtonBase} ${actionButtonDisabled} ${classAddicional ?? ""}`}
+    >
       {content}
-    </button>
+    </span>
   );
 };
