@@ -36,6 +36,7 @@ export const ProjectGrid = () => {
         onChange={handleFilterChange}
         images={skillImages}
         count={projects.length}
+        countFilterId="Todos"
         ariaLabel="Filtrar proyectos por tecnología"
         iconClassName="size-4"
       />

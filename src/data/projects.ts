@@ -19,7 +19,7 @@ import type { SkillName } from "./skills";
 export const filters = [
   { id: "Todos", label: "Todos" },
   { id: "React", label: "React" },
-  { id: "Magento", label: "Magento 2" },
+  { id: "Magento 2", label: "Magento 2" },
   { id: "JavaScript", label: "JavaScript" },
   { id: "Python", label: "Python" },
 ] as const;
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y personalización de interfaces responsive, incluyendo páginas estáticas, Mi Cuenta, footer y proceso de checkout en Magento.",
     image: newBalance,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://newbalance.cl/",
   },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y personalización de interfaces responsive, incluyendo páginas estáticas, Mi Cuenta, footer y proceso de checkout en Magento.",
     image: spartaCl,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://sparta.cl/",
   },
@@ -123,7 +123,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y mantenimiento evolutivo de la plataforma e-commerce, atendiendo requerimientos y necesidades del cliente.",
     image: trekBikesCL,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://trekbikeschile.com/",
   },
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y mantenimiento evolutivo de la plataforma e-commerce, atendiendo requerimientos y necesidades del cliente.",
     image: kosiuko,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://www.kosiuko.com/",
   },
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y mantenimiento evolutivo de la plataforma e-commerce, atendiendo requerimientos y necesidades del cliente.",
     image: solePe,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://www.sole.com.pe/",
   },
@@ -153,7 +153,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y personalización de interfaces responsive, incluyendo páginas estáticas, Home, PDP, PLP, Mi Cuenta, footer y proceso de checkout en Magento.",
     image: sCollectionPe,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://scollection.com.pe/",
   },
@@ -163,7 +163,7 @@ export const projects: Project[] = [
     subtitle:
       "Desarrollo frontend y personalización de interfaces responsive, incluyendo páginas estáticas, Home, PDP, PLP, Mi Cuenta, footer y proceso de checkout en Magento.",
     image: napzUy,
-    technologies: ["Magento", "JavaScript", "CSS3", "Node Js"],
+    technologies: ["Magento 2", "JavaScript", "CSS3", "Node Js"],
     urlGitHub: "",
     urlPageDemo: "https://www.napz.com.uy/",
   },

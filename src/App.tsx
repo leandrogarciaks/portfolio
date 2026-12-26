@@ -1,6 +1,5 @@
 import { Footer } from "./components/footer/Footer";
 import { Navbar } from "./components/navbar/Navbar";
-import { skillCategories, skills } from "./data/skills";
 import { AboutMeSections } from "./sections/about-me/AboutMeSections";
 import { CareerJourneySection } from "./sections/career-journey/CareerJourneySection";
 import { CertificationsSection } from "./sections/certifications/CertificationsSection";
@@ -14,7 +13,7 @@ export const App = () => {
       <main>
         <HeroSections />
         <ProjectsSection />
-        <AboutMeSections skills={skills} skillCategories={skillCategories} />
+        <AboutMeSections />
         <CareerJourneySection />
         <CertificationsSection />
         <Footer />
