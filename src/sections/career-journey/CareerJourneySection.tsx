@@ -1,64 +1,28 @@
 import { LabelSection } from "../../components/sections/LabelSection";
-import "./CareerJourneySection.css";
-import { WorkExperienceItem } from "./WorkExperienceItem";
 import { experiencesList } from "../../data/experiences";
-import { cvDownload } from "../../data/contact";
-import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
+import { WorkExperienceItem } from "./WorkExperienceItem";
 
 export const CareerJourneySection = () => {
   return (
-    <section id="experiencia" className="journey scroll-mt-20 md:flex">
-      <div className="flex w-full flex-col justify-between px-5 py-10 md:ml-auto md:w-1/2 md:max-w-[48rem]">
-        <div className="information">
-          <LabelSection
-            numberSection={"03"}
-            labelSection={"MI CAMINO RECORRIDO"}
-            labelColor={"text-primary-text"}
-            title={"Experiencia laboral."}
-            labelSectionColor={"text-secondary-text"}
-          />
-          <p>
-            Cada equipo me dejó una herramienta nueva; cada proyecto, un
-            problema real que resolver.
-          </p>
-          <ButtonSecondary
-            textBoton={"Descargar CV"}
-            href={cvDownload.href}
-            download={cvDownload.downloadName}
-            theme="light"
-          />
-        </div>
-        <div className="additional hidden md:block">
-          <p className="pb-2">
-            <strong>Otras experiencia adicionales:</strong>
-          </p>
-          {experiencesList.map(
-            (experience) =>
-              experience.category === "additional" && (
-                <p key={experience.id} className="pb-2 text-sm">
-                  <strong>{experience.company}</strong> - {experience.role}
-                  <br />
-                  <span>
-                    [ {experience.startDate} - {experience.endDate} ]
-                  </span>
-                </p>
-              ),
-          )}
-        </div>
-      </div>
+    <section id="experiencia" className="scroll-mt-20 py-10">
+      <div className="app-container">
+        <LabelSection
+          numberSection={"03"}
+          labelSection={"EL CAMINO RECORRIDO"}
+          labelColor={"text-primary-text"}
+          title={"Experiencia."}
+          labelSectionColor={"text-secondary-text"}
+        />
 
-      <div className="bg-soft-background w-full md:w-1/2">
-        <div className="work-experience-list development mr-auto w-full max-w-[48rem]">
-          {experiencesList.map(
-            (experience) =>
-              experience.category === "development" && (
-                <WorkExperienceItem
-                  key={experience.id}
-                  experience={experience}
-                />
-              ),
-          )}
-        </div>
+        <ol className="before:bg-border relative mt-8 flex flex-col gap-10 before:absolute before:top-1 before:bottom-0 before:left-[5px] before:w-px before:-translate-x-1/2">
+          {experiencesList
+            .filter((experience) => experience.category === "development")
+            .map((experience) => (
+              <li key={experience.id} className="relative pl-8">
+                <WorkExperienceItem experience={experience} />
+              </li>
+            ))}
+        </ol>
       </div>
     </section>
   );
