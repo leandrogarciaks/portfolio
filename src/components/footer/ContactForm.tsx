@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-toastify";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import {
   CONTACT_FIELD_LIMITS,
   validateContactForm,
@@ -36,12 +37,14 @@ const showGenericErrorToast = () => {
 const createContactPayload = (
   values: ContactFormValues,
   accessKey: string,
+  captchaToken: string,
 ) => {
   const payload = new FormData();
   payload.append("name", values.name);
   payload.append("email", values.email);
   payload.append("message", values.message);
   payload.append("access_key", accessKey);
+  payload.append("h-captcha-response", captchaToken);
 
   return payload;
 };
@@ -51,6 +54,11 @@ export const ContactForm = () => {
   const [errors, setErrors] = useState<ContactValidationErrors>({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const captchaRef = useRef<HCaptcha>(null);
+  const hcaptchaSiteKey = getEnvValue(
+    import.meta.env.VITE_HCAPTCHA_SITE_KEY,
+  );
   const hasErrors = Object.keys(errors).length > 0;
 
   const handleChange = (field: ContactField, value: string) => {
@@ -97,9 +105,6 @@ export const ContactForm = () => {
     const accessUrl = getEnvValue(
       import.meta.env.VITE_WEB3FORMS_ACCESS_URL,
     );
-    const hcaptchaSiteKey = getEnvValue(
-      import.meta.env.VITE_HCAPTCHA_SITE_KEY,
-    );
 
     if (!accessKey || !accessUrl || !hcaptchaSiteKey) {
       if (import.meta.env.DEV) {
@@ -118,7 +123,13 @@ export const ContactForm = () => {
       return;
     }
 
-    const payload = createContactPayload(validation.values, accessKey);
+    if (!captchaToken) return;
+
+    const payload = createContactPayload(
+      validation.values,
+      accessKey,
+      captchaToken,
+    );
 
     try {
       setIsSubmitting(true);
@@ -142,6 +153,8 @@ export const ContactForm = () => {
     } catch {
       showGenericErrorToast();
     } finally {
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken(null);
       setIsSubmitting(false);
     }
   };
@@ -235,6 +248,29 @@ export const ContactForm = () => {
           className="hidden"
         />
 
+        {hcaptchaSiteKey ? (
+          <HCaptcha
+            ref={captchaRef}
+            sitekey={hcaptchaSiteKey}
+            reCaptchaCompat={false}
+            theme="dark"
+            onVerify={(token) => setCaptchaToken(token)}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => setCaptchaToken(null)}
+          />
+        ) : (
+          <p role="alert" className="text-error text-xs">
+            La verificación no está disponible. Podés escribirme a{" "}
+            <a
+              href="mailto:garcia.leandrolucas@gmail.com"
+              className="underline"
+            >
+              garcia.leandrolucas@gmail.com
+            </a>
+            .
+          </p>
+        )}
+
         <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <p className="text-muted-dark text-xs">
             Tu mensaje se envía desde este formulario.
@@ -243,7 +279,9 @@ export const ContactForm = () => {
           <button
             type="submit"
             className="bg-lime text-charcoal hover:bg-pale-green focus-visible:outline-focus inline-flex items-center gap-3 rounded-md px-7 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={isSubmitting || hasErrors}
+            disabled={
+              isSubmitting || hasErrors || !captchaToken || !hcaptchaSiteKey
+            }
           >
             {isSubmitting ? "Enviando..." : "Enviar mensaje"}
             <span aria-hidden="true">↗</span>
