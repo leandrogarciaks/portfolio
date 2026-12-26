@@ -3,13 +3,13 @@
 > **Estado:** Aprobado
 > **Depende de:** SPEC 02, SPEC 03
 > **Fecha:** 2026-12-25
-> **Objetivo:** Alinear la sección de experiencia y el bloque de certificaciones con la referencia visual mediante una banda única de dos columnas con un solo label, timeline continuo y certificaciones en dos filas, corrigiendo contraste, semántica y deuda CSS sin agregar CTAs ni URLs de certificado.
+> **Objetivo:** Alinear la sección de experiencia y el bloque de certificaciones con la referencia visual mediante una banda única de dos columnas con un solo label, timeline continuo y certificaciones en dos filas, corrigiendo contraste, semántica y deuda CSS, y agregando el CTA «Descargar CV» al pie derecho de la banda, sin agregar otros CTAs ni URLs de certificado.
 
 ## Por qué existe esta especificación
 
 La auditoría `specs/audits/04-section-experience-audit.md` detectó que Experience y Certifications no comparten la banda de dos columnas de la referencia, que el timeline tiene una línea discontinua y dots lima, que el label sobre fondo claro no cumple contraste AA, que «Ver certificado» se renderiza deshabilitado en los 8 certificados y que el CSS de la sección usa selectores globales y colores hardcodeados.
 
-Esta spec fija cómo resolver esos puntos con una banda única para escritorio, un solo label de experiencia y la omisión de los botones que el usuario decidió no incluir. También define el tratamiento de los datos y de la semántica para que la próxima implementación no improvise decisiones de producto.
+Esta spec fija cómo resolver esos puntos con una banda única para escritorio, un solo label de experiencia, la omisión de los botones que el usuario decidió no incluir y la reubicación del CTA «Descargar CV» al pie inferior derecho de la banda. También define el tratamiento de los datos y de la semántica para que la próxima implementación no improvise decisiones de producto.
 
 ## Alcance
 
@@ -20,7 +20,8 @@ Esta spec fija cómo resolver esos puntos con una banda única para escritorio, 
 - Mantener un único `LabelSection` en la banda: el de experiencia, con `numberSection="03"`, `labelSection="EL CAMINO RECORRIDO"`, `labelColor="text-primary-text"`, `labelSectionColor="text-secondary-text"` y título `Experiencia.`.
 - Eliminar el `LabelSection` de certificaciones; desaparecen el label `04 / CERTIFICADOS Y CURSOS`, su número y su subtítulo.
 - Conservar en la columna derecha solo el título `Formación continua.` como `<h2 className="text-3xl">`, alineado verticalmente con `Experiencia.` en escritorio, seguido de la grilla de certificaciones.
-- Eliminar de la sección el párrafo introductorio «Cada equipo me dejó una herramienta nueva; cada proyecto, un problema real que resolver.», el botón «Descargar CV» y el bloque «Otras experiencias adicionales».
+- Eliminar de la sección el párrafo introductorio «Cada equipo me dejó una herramienta nueva; cada proyecto, un problema real que resolver.» y el bloque «Otras experiencias adicionales»; el botón «Descargar CV» se reubica al pie inferior derecho de la banda.
+- Agregar debajo del grid de la banda un contenedor `mt-8 flex justify-end` con `ButtonSecondary` (`textBoton="Descargar CV"`, `href={cvDownload.href}`, `download={cvDownload.downloadName}`, `theme="light"`), visible en todos los breakpoints; en móvil conserva el ancho completo de `buttonBase` y desde `sm` queda alineado a la derecha.
 - No agregar los CTA «Ver trayectoria completa ↗» ni «Ver los 8 cursos y certificados ↗».
 - Renderizar únicamente los 3 roles con `category: "development"`; los 4 registros con `category: "additional"` se conservan en `src/data/experiences.ts` sin renderizarse en esta sección.
 - Mostrar en el rol de Leo Burnett con `employmentType: "Freelance"` el texto `Desarrollador Frontend (freelance)`, derivado del dato y no hardcodeado.
@@ -43,7 +44,7 @@ Esta spec fija cómo resolver esos puntos con una banda única para escritorio, 
 **Fuera de alcance (para especificaciones futuras):**
 
 - Configurar React Router, crear páginas de trayectoria o certificados o definir destinos reales para enlaces.
-- Agregar los CTA «Ver trayectoria completa ↗» y «Ver los 8 cursos y certificados ↗», o cualquier otro CTA al pie de la banda.
+- Agregar los CTA «Ver trayectoria completa ↗» y «Ver los 8 cursos y certificados ↗», o cualquier otro CTA al pie de la banda distinto de «Descargar CV».
 - Restaurar el botón «Ver certificado» o agregar enlaces externos a certificados.
 - Volver a introducir `certificateUrl` o un modelo de URLs de certificado.
 - Mostrar las experiencias adicionales en esta sección o crear la página de trayectoria completa.
@@ -135,6 +136,7 @@ interface LabelSectionProps {
 - `CertificationsColumn` no recibe props, importa `certifications` y renderiza el título `Formación continua.` y la lista.
 - `CertificationsItem` recibe solo `certification`; ya no importa `ButtonSecondary`.
 - `LabelSection` conserva su interfaz sin cambios; solo cambian los valores de `labelSectionColor` en sus consumidores claros y se elimina su uso en la columna de certificaciones.
+- El CTA «Descargar CV» reutiliza `cvDownload` de `src/data/contact.ts` sin modificar su contrato.
 
 ## Plan de implementación
 
@@ -142,9 +144,11 @@ interface LabelSectionProps {
 
 2. **Limpiar datos y presentación de certificaciones.** En `src/data/certification.ts`, quitar `certificateUrl` de la interfaz y de los 8 registros, y aplicar los cambios de `title` e `institution` indicados. En `src/sections/certifications/CertificationsItem.tsx`, eliminar `ButtonSecondary` y el bloque del botón, renderizar un `<li>` con borde superior usando `border-border` y `py-5`, título `<h3>` y año en una fila `flex items-start justify-between gap-3`, y metadata condicional `[certification.institution, certification.instructor].filter(Boolean).join(" · ")` en `text-xs text-secondary-text`. En `src/sections/certifications/CertificationsSection.tsx` (que por ahora sigue siendo una sección propia hasta el paso 4), quitar el `LabelSection` y su subtítulo, renderizar `<h2 className="text-3xl">Formación continua.</h2>` y cambiar la grilla por `<ul>` con `grid grid-cols-1 gap-x-10 sm:grid-cols-2`. Prueba manual: se ven los 8 certificados en dos columnas, sin botón «Ver certificado», sin clase `color-muted-dark`, sin separador colgante cuando no hay instructor y con los títulos renombrados.
 
-3. **Reestructurar el timeline y la sección de experiencia.** En `src/data/experiences.ts`, actualizar los tres bullets del `id: 3`. En `src/sections/career-journey/WorkExperienceItem.tsx`, migrar a utilidades Tailwind con tokens: fecha en `font-mono text-xs text-secondary-text` con separador `—`, rótulo derivado `(freelance)` según `employmentType`, `<h3>` de rol, empresa en `text-secondary-text`, bullets `<ul>`/`<li>` con `list-disc pl-5`, y marcador decorativo con `aria-hidden="true"`. En `src/sections/career-journey/CareerJourneySection.tsx`, actualizar label a `EL CAMINO RECORRIDO` y título a `Experiencia.`, eliminar el párrafo introductorio, el botón «Descargar CV», el bloque de experiencias adicionales y sus imports (`cvDownload`, `ButtonSecondary`); convertir la sección en una columna full-width con `app-container` y el timeline debajo del encabezado en un `<ol className="relative ...">` con línea vertical continua a nivel de lista y cada ítem en `<li>`, sin `bg-soft-background` ni la clase `development`. Eliminar `CareerJourneySection.css` y su import. Prueba manual: la sección muestra solo el label de experiencia, el título `Experiencia.` y los 3 roles principales con línea continua, dots oscuros y fechas mono; no aparecen «Descargar CV» ni experiencias adicionales y no hay estilos globales `.date` afectando otros componentes.
+3. **Reestructurar el timeline y la sección de experiencia.** En `src/data/experiences.ts`, actualizar los tres bullets del `id: 3`. En `src/sections/career-journey/WorkExperienceItem.tsx`, migrar a utilidades Tailwind con tokens: fecha en `font-mono text-xs text-secondary-text` con separador `—`, rótulo derivado `(freelance)` según `employmentType`, `<h3>` de rol, empresa en `text-secondary-text`, bullets `<ul>`/`<li>` con `list-disc pl-5`, y marcador decorativo con `aria-hidden="true"`. En `src/sections/career-journey/CareerJourneySection.tsx`, actualizar label a `EL CAMINO RECORRIDO` y título a `Experiencia.`, eliminar el párrafo introductorio, el botón «Descargar CV» de su ubicación original, el bloque de experiencias adicionales y sus imports (`cvDownload`, `ButtonSecondary`) —el botón se reincorpora al pie en el paso 5—; convertir la sección en una columna full-width con `app-container` y el timeline debajo del encabezado en un `<ol className="relative ...">` con línea vertical continua a nivel de lista y cada ítem en `<li>`, sin `bg-soft-background` ni la clase `development`. Eliminar `CareerJourneySection.css` y su import. Prueba manual: la sección muestra solo el label de experiencia, el título `Experiencia.` y los 3 roles principales con línea continua, dots oscuros y fechas mono; no aparecen el párrafo introductorio ni las experiencias adicionales y no hay estilos globales `.date` afectando otros componentes.
 
 4. **Unificar la banda de dos columnas.** Renombrar `src/sections/certifications/CertificationsSection.tsx` a `src/sections/certifications/CertificationsColumn.tsx` con export `CertificationsColumn`, eliminando su `<section>` y su `app-container` propios; debe renderizar un contenedor `min-w-0` con el `<h2>` `Formación continua.` y la lista `<ul>`. En `CareerJourneySection.tsx`, mantener el único `<section id="experiencia" className="scroll-mt-20 py-10">` con `app-container` y un grid `grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14`: columna izquierda con `LabelSection` + timeline y columna derecha con `<CertificationsColumn />`. Compensar solo desde `lg` la altura del label ausente en la derecha (por ejemplo con `lg:pt-9`) para alinear ambos `<h2>`. Quitar de `src/App.tsx` el import y el render de `CertificationsSection`. Prueba manual: en escritorio hay dos columnas con Experiencia a la izquierda y Formación continua a la derecha, una sola etiqueta `03 / EL CAMINO RECORRIDO`, títulos alineados, grilla de certificaciones de 2 columnas desde `sm`; en móvil y tablet se apilan en orden Experiencia → Formación continua sin scroll horizontal.
+
+5. **Agregar el CTA «Descargar CV» al pie de la banda.** En `src/sections/career-journey/CareerJourneySection.tsx`, reimportar `cvDownload` desde `src/data/contact.ts` y `ButtonSecondary` desde `src/components/ui/ButtonSecondary.tsx`; debajo del grid de dos columnas renderizar `<div className="mt-8 flex justify-end">` con `<ButtonSecondary textBoton="Descargar CV" href={cvDownload.href} download={cvDownload.downloadName} theme="light" />`. Prueba manual: el botón queda debajo de las certificaciones, alineado a la derecha en escritorio; en móvil y tablet aparece al final de la sección con el ancho completo del botón y sin scroll horizontal. El botón de Hero sigue funcionando igual.
 
 ## Criterios de aceptación
 
@@ -157,7 +161,10 @@ interface LabelSectionProps {
 - [ ] El único `LabelSection` de la banda renderiza `03 / EL CAMINO RECORRIDO` y el título `Experiencia.`.
 - [ ] No existe el texto `MI CAMINO RECORRIDO`, `04 / CERTIFICADOS Y CURSOS` ni `Formación y desarrollo profesional.` en la UI.
 - [ ] `Formación continua.` se renderiza como `<h2>` y no tiene subtítulo.
-- [ ] No aparecen el párrafo «Cada equipo me dejó…», el botón «Descargar CV», «Ver trayectoria completa», «Ver los 8 cursos y certificados» ni «Ver certificado» en la banda.
+- [ ] No aparecen el párrafo «Cada equipo me dejó…», «Ver trayectoria completa», «Ver los 8 cursos y certificados» ni «Ver certificado» en la banda.
+- [ ] La banda muestra el botón «Descargar CV» debajo del grid, con ancho completo en móvil y alineado a la derecha desde `sm`, como último elemento de la sección.
+- [ ] El botón «Descargar CV» usa `ButtonSecondary` con `cvDownload`, `download={cvDownload.downloadName}` y `theme="light"`, y descarga el PDF.
+- [ ] En móvil y tablet el botón «Descargar CV» queda al final de la sección, sin superponerse ni generar scroll horizontal.
 - [ ] El bloque «Otras experiencias adicionales» no está en el DOM.
 - [ ] Se renderizan exactamente 3 experiencias: Improntus, Leo Burnett (`Desarrollador Frontend (freelance)`) y Leo Burnett (`Diseñador Web & Desarrollador Frontend`).
 - [ ] El texto `(freelance)` se deriva de `employmentType === "Freelance"` y no está hardcodeado en el rol.
@@ -195,7 +202,8 @@ interface LabelSectionProps {
 - **No:** conservar el `bg-soft-background` de la columna del timeline. Rompería la banda uniforme de la referencia.
 - **Sí:** dejar un solo label principal (`03 / EL CAMINO RECORRIDO`). El usuario pidió eliminar el label de certificaciones; `Formación continua.` queda como título de la columna derecha.
 - **No:** incluir los CTA «Ver trayectoria completa ↗» y «Ver los 8 cursos y certificados ↗». El usuario decidió no mostrarlos en esta iteración.
-- **No:** conservar «Descargar CV» en esta sección. El CV sigue disponible en Hero y la columna izquierda termina en el timeline.
+- **Sí:** agregar «Descargar CV» al pie inferior derecho de la banda, debajo del grid de dos columnas, reutilizando `ButtonSecondary` con `theme="light"` y `cvDownload`. El botón de Hero se mantiene.
+- **Sí:** mantener el comportamiento responsive de `ButtonSecondary` (`w-full` en móvil y `sm:w-auto` desde `sm`) dentro de un contenedor `flex justify-end` para alinear el CTA a la derecha sin desbordes.
 - **Sí:** eliminar el párrafo introductorio de experiencia. La referencia no lo muestra y el timeline queda directo bajo el título.
 - **Sí:** retirar de la UI las experiencias adicionales y conservar sus datos en `experiences.ts`. Se evita el contenido perdido en móvil sin ampliar el alcance; una futura página de trayectoria podrá consumirlos.
 - **Sí:** derivar `(freelance)` de `employmentType`. Evita hardcodear la condición en un solo rol y mantiene el dato como fuente de verdad.
@@ -212,27 +220,28 @@ interface LabelSectionProps {
 
 ## Riesgos
 
-| Riesgo                                                                                                                            | Mitigación                                                                                                                            |
-| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Renombrar `CertificationsSection.tsx` a `CertificationsColumn.tsx` deja imports desactualizados en `App.tsx` o en otros archivos. | Actualizar el renombre, `CareerJourneySection.tsx` y `App.tsx` en el mismo paso; validar con `npm run build`.                         |
-| Quitar `certificateUrl` del modelo rompe `CertificationsItem` o `CertificationsSection` si se hace antes de tiempo.               | Cambiar `certification.ts`, `CertificationsItem.tsx` y `CertificationsSection.tsx` en el mismo paso 2.                                |
-| La línea continua del timeline puede desalinearse de los dots en fechas o ítems de varias líneas.                                 | Anclar la línea al `<ol>` y posicionar los dots de forma absoluta dentro de cada `<li>`; revisar 320, 375, 768, 1024, 1280 y 1440 px. |
-| Alinear `Formación continua.` sin label puede desfasarse en móvil si se aplica un margen fijo en todos los breakpoints.           | Aplicar la compensación solo desde `lg` y verificar la línea base de ambos `<h2>` en 1024, 1280 y 1440 px.                            |
-| Eliminar `CareerJourneySection.css` mientras algún componente todavía usa sus clases deja el timeline sin estilos.                | Migrar `WorkExperienceItem` y `CareerJourneySection` en el mismo paso 3 antes de borrar el archivo.                                   |
-| Los títulos largos de certificaciones pueden comprimirse o desbordar en la columna derecha a 1024 px.                             | Usar `min-w-0`, `break-words` y `shrink-0` en el año; permitir salto de línea y verificar 1024, 1280 y 1440 px.                       |
-| La metadata de certificaciones puede dejar un separador `·` colgante cuando falta `instructor`.                                   | Construir el texto con `filter(Boolean).join(" · ")` y comprobar los 6 registros sin instructor.                                      |
-| Al quitar el bloque de experiencias adicionales se podrían borrar también sus datos.                                              | Eliminar solo el render de la sección y comprobar que los 4 registros `additional` permanecen en `experiences.ts`.                    |
+| Riesgo                                                                                                                            | Mitigación                                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Renombrar `CertificationsSection.tsx` a `CertificationsColumn.tsx` deja imports desactualizados en `App.tsx` o en otros archivos. | Actualizar el renombre, `CareerJourneySection.tsx` y `App.tsx` en el mismo paso; validar con `npm run build`.                                                                        |
+| Quitar `certificateUrl` del modelo rompe `CertificationsItem` o `CertificationsSection` si se hace antes de tiempo.               | Cambiar `certification.ts`, `CertificationsItem.tsx` y `CertificationsSection.tsx` en el mismo paso 2.                                                                               |
+| La línea continua del timeline puede desalinearse de los dots en fechas o ítems de varias líneas.                                 | Anclar la línea al `<ol>` y posicionar los dots de forma absoluta dentro de cada `<li>`; revisar 320, 375, 768, 1024, 1280 y 1440 px.                                                |
+| Alinear `Formación continua.` sin label puede desfasarse en móvil si se aplica un margen fijo en todos los breakpoints.           | Aplicar la compensación solo desde `lg` y verificar la línea base de ambos `<h2>` en 1024, 1280 y 1440 px.                                                                           |
+| Eliminar `CareerJourneySection.css` mientras algún componente todavía usa sus clases deja el timeline sin estilos.                | Migrar `WorkExperienceItem` y `CareerJourneySection` en el mismo paso 3 antes de borrar el archivo.                                                                                  |
+| Los títulos largos de certificaciones pueden comprimirse o desbordar en la columna derecha a 1024 px.                             | Usar `min-w-0`, `break-words` y `shrink-0` en el año; permitir salto de línea y verificar 1024, 1280 y 1440 px.                                                                      |
+| La metadata de certificaciones puede dejar un separador `·` colgante cuando falta `instructor`.                                   | Construir el texto con `filter(Boolean).join(" · ")` y comprobar los 6 registros sin instructor.                                                                                     |
+| Al quitar el bloque de experiencias adicionales se podrían borrar también sus datos.                                              | Eliminar solo el render de la sección y comprobar que los 4 registros `additional` permanecen en `experiences.ts`.                                                                   |
+| El CTA «Descargar CV» puede desalinearse o desbordar en móvil y tablet.                                                           | Renderizarlo debajo del grid dentro de `mt-8 flex justify-end`, conservar el comportamiento `w-full sm:w-auto` de `ButtonSecondary` y verificar 320, 375, 768, 1024, 1280 y 1440 px. |
 
 ## Qué NO está en esta especificación
 
 - React Router, páginas de trayectoria o certificados ni destinos reales de enlaces.
-- Los CTA «Ver trayectoria completa ↗» y «Ver los 8 cursos y certificados ↗».
+- Los CTA «Ver trayectoria completa ↗» y «Ver los 8 cursos y certificados ↗», u otros CTA al pie distintos de «Descargar CV».
 - El botón «Ver certificado» y cualquier URL de certificado.
 - El campo `certificateUrl` en el modelo o en los datos.
 - La UI de experiencias adicionales o la página de trayectoria completa.
 - `<time>` y normalización de fechas.
 - Renumeración del Footer o cambios en el Navbar.
-- Cambios en el botón «Descargar CV» de Hero u otras secciones.
+- Cambios en el botón «Descargar CV» de Hero u otras secciones (solo se agrega el CTA al pie de la banda de experiencia).
 - Rediseño de Proyectos o Sobre mí más allá de su `labelSectionColor`.
 - Cambios en `LabelSection`, `ActionButton`, `ButtonPrimary`, `ButtonSecondary`, `FilterButtons` o `buttonStyles.ts`.
 - Estado, persistencia, backend, dependencias nuevas o pruebas automatizadas.
