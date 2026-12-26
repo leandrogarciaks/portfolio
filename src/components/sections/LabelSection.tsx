@@ -5,7 +5,7 @@ interface LabelSectionProps {
   labelSection: string;
   labelColor: string;
   title: ReactNode;
-  titleColor: string;
+  labelSectionColor: string;
   subtitle?: string;
   action?: ReactNode;
 }
@@ -15,7 +15,7 @@ export const LabelSection = ({
   labelSection,
   labelColor,
   title,
-  titleColor,
+  labelSectionColor,
   subtitle,
   action,
 }: LabelSectionProps) => {
@@ -23,13 +23,13 @@ export const LabelSection = ({
     <div className="section-label flex flex-col gap-5">
       <p className={`${labelColor} font-mono text-xs`}>
         {numberSection} <span className="px-1.5">/</span>{" "}
-        <span className={titleColor}>{labelSection}</span>
+        <span className={labelSectionColor}>{labelSection}</span>
       </p>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-3xl">{title}</h2>
         {action}
       </div>
-      <p className="text-base">{subtitle}</p>
+      {subtitle && <p className="text-base">{subtitle}</p>}
     </div>
   );
 };
