@@ -1,3 +1,32 @@
+export type SectionId =
+  | "inicio"
+  | "sobre-mi"
+  | "proyectos"
+  | "experiencia"
+  | "contacto";
+
+export type NavigationPath =
+  | "/"
+  | "/sobre-mi"
+  | "/proyectos"
+  | "/experiencia"
+  | "/contacto";
+
+export interface NavigationLink {
+  id: number;
+  name: string;
+  path: NavigationPath;
+  sectionId: SectionId;
+}
+
+export const sectionPaths: Record<SectionId, NavigationPath> = {
+  inicio: "/",
+  "sobre-mi": "/sobre-mi",
+  proyectos: "/proyectos",
+  experiencia: "/experiencia",
+  contacto: "/contacto",
+};
+
 export interface navigationLink {
   id: number;
   name: string;
