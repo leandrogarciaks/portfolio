@@ -7,7 +7,7 @@ import { skills } from "../../../data/skills";
 
 export const ProjectGrid = () => {
   const [activeFilter, setActiveFilter] = useState<Filter>("Todos");
-  const [visibleCount, setVisibleCount] = useState(3);
+  const [visibleCount, setVisibleCount] = useState(9);
 
   const skillImages = Object.fromEntries(
     skills.map(({ name, image }) => [name, image]),
@@ -43,14 +43,14 @@ export const ProjectGrid = () => {
       <ProjectList projects={visibleProjects} />
       {hasMore && (
         <div className="mt-5 flex justify-center">
-          {visibleCount < 6 ? (
+          {visibleCount < 9 ? (
             <ActionButton
               label="Ver más proyectos"
               icon="chevron-down"
               variant="outline"
               onClick={() =>
                 setVisibleCount((count) =>
-                  Math.min(count + 3, 6, filteredProjects.length),
+                  Math.min(count + 3, 9, filteredProjects.length),
                 )
               }
             />
