@@ -1,3 +1,4 @@
+import { BackToTopButton } from "./BackToTopButton";
 import { ContactForm } from "./ContactForm";
 import { ContactInfo } from "./ContactInfo";
 import { Copyright } from "./Copyright";
@@ -13,6 +14,7 @@ export const Footer = () => {
         <ContactForm />
       </div>
       <Copyright />
+      <BackToTopButton />
     </footer>
   );
 };
