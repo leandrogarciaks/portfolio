@@ -1,4 +1,3 @@
-import { LabelSection } from "../../components/sections/LabelSection";
 import { certifications } from "../../data/certification";
 import { CertificationsItem } from "./CertificationsItem";
 
@@ -6,25 +5,16 @@ export const CertificationsSection = () => {
   return (
     <section>
       <div className="app-container">
-        <LabelSection
-          numberSection={"04"}
-          labelSection={"CERTIFICADOS Y CURSOS"}
-          labelColor={"text-primary-text"}
-          title={"Formación y desarrollo profesional."}
-          labelSectionColor={"text-secondary-text"}
-          subtitle={
-            "Cursos y certificados que complementan mi experiencia profesional."
-          }
-        />
+        <h2 className="text-3xl">Formación continua.</h2>
 
-        <div className="certification-content grid w-full grid-cols-1 gap-[10px] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
           {certifications.map((certification) => (
             <CertificationsItem
               key={certification.id}
               certification={certification}
             />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

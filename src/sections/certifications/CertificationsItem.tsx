@@ -1,4 +1,3 @@
-import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 import type { Certification } from "../../data/certification";
 
 interface CertificationsItemProps {
@@ -8,28 +7,21 @@ interface CertificationsItemProps {
 export const CertificationsItem = ({
   certification,
 }: CertificationsItemProps) => {
+  const metadata = [certification.institution, certification.instructor]
+    .filter(Boolean)
+    .join(" · ");
+
   return (
-    <>
-      <div className="certification flex flex-col items-start gap-3 border-t border-[#ccc] py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="information min-w-0">
-          <p className="break-words">
-            <strong>{certification.title}</strong>
-          </p>
-          <span className="color-muted-dark text-xs break-words">
-            {certification.institution} · {certification.instructor}
-          </span>
-        </div>
-        <div className="action w-full text-left sm:w-auto sm:text-right">
-          <div className="date">{certification.year}</div>
-          <ButtonSecondary
-            textBoton="Ver certificado"
-            href={certification.certificateUrl ?? undefined}
-            external={certification.certificateUrl !== null}
-            theme="light"
-            classAddicional={"text-xs"}
-          />
-        </div>
+    <li className="border-border min-w-0 border-t py-5">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="min-w-0 font-semibold break-words">
+          {certification.title}
+        </h3>
+        <span className="text-secondary-text shrink-0 text-xs">
+          {certification.year}
+        </span>
       </div>
-    </>
+      <p className="text-secondary-text mt-1 text-xs break-words">{metadata}</p>
+    </li>
   );
 };
