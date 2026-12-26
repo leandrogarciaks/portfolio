@@ -19,6 +19,33 @@ const INITIAL_VALUES: ContactFormValues = {
   message: "",
 };
 
+const getEnvValue = (value: unknown) =>
+  typeof value === "string" ? value.trim() : "";
+
+const showGenericErrorToast = () => {
+  toast.error(
+    <>
+      Si tenés algún inconveniente, podés escribirme a{" "}
+      <a href="mailto:garcia.leandrolucas@gmail.com" className="underline">
+        garcia.leandrolucas@gmail.com
+      </a>
+    </>,
+  );
+};
+
+const createContactPayload = (
+  values: ContactFormValues,
+  accessKey: string,
+) => {
+  const payload = new FormData();
+  payload.append("name", values.name);
+  payload.append("email", values.email);
+  payload.append("message", values.message);
+  payload.append("access_key", accessKey);
+
+  return payload;
+};
+
 export const ContactForm = () => {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_VALUES);
   const [errors, setErrors] = useState<ContactValidationErrors>({});
@@ -53,46 +80,67 @@ export const ContactForm = () => {
       return;
     }
 
+    const honeypot = event.currentTarget.elements.namedItem("website");
+    if (
+      honeypot instanceof HTMLInputElement &&
+      honeypot.value.trim() !== ""
+    ) {
+      showGenericErrorToast();
+      return;
+    }
+
     setErrors({});
-    const formData = new FormData(event.currentTarget);
-    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY);
+
+    const accessKey = getEnvValue(
+      import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
+    );
+    const accessUrl = getEnvValue(
+      import.meta.env.VITE_WEB3FORMS_ACCESS_URL,
+    );
+    const hcaptchaSiteKey = getEnvValue(
+      import.meta.env.VITE_HCAPTCHA_SITE_KEY,
+    );
+
+    if (!accessKey || !accessUrl || !hcaptchaSiteKey) {
+      if (import.meta.env.DEV) {
+        if (!accessKey) {
+          console.warn("Falta la variable de entorno VITE_WEB3FORMS_ACCESS_KEY.");
+        }
+        if (!accessUrl) {
+          console.warn("Falta la variable de entorno VITE_WEB3FORMS_ACCESS_URL.");
+        }
+        if (!hcaptchaSiteKey) {
+          console.warn("Falta la variable de entorno VITE_HCAPTCHA_SITE_KEY.");
+        }
+      }
+
+      showGenericErrorToast();
+      return;
+    }
+
+    const payload = createContactPayload(validation.values, accessKey);
 
     try {
       setIsSubmitting(true);
 
-      const response = await fetch(import.meta.env.VITE_WEB3FORMS_ACCESS_URL, {
+      const response = await fetch(accessUrl, {
         method: "POST",
-        body: formData,
+        body: payload,
       });
 
       if (!response.ok) throw new Error("Error en la respuesta del servidor.");
 
-      const data = await response.json();
-      console.log({ data });
-      data.success
-        ? toast.success(
-            "¡Mensaje enviado correctamente! Gracias por contactarme. Te responderé a la brevedad.",
-          )
-        : toast.error(
-            <>
-              Si tenés algún inconveniente, podés escribirme a{" "}
-              <a
-                href="mailto:garcia.leandrolucas@gmail.com"
-                className="underline"
-              >
-                garcia.leandrolucas@gmail.com
-              </a>
-            </>,
-          );
-    } catch (error) {
-      toast.error(
-        <>
-          Si tenés algún inconveniente, podés escribirme a{" "}
-          <a href="mailto:garcia.leandrolucas@gmail.com" className="underline">
-            garcia.leandrolucas@gmail.com
-          </a>
-        </>,
-      );
+      const data: { success?: boolean } = await response.json();
+
+      if (data.success) {
+        toast.success(
+          "¡Mensaje enviado correctamente! Gracias por contactarme. Te responderé a la brevedad.",
+        );
+      } else {
+        showGenericErrorToast();
+      }
+    } catch {
+      showGenericErrorToast();
     } finally {
       setIsSubmitting(false);
     }
@@ -177,9 +225,19 @@ export const ContactForm = () => {
           )}
         </div>
 
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
         <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <p className="text-muted-dark text-xs">
-            Se abrirá tu aplicación de correo.
+            Tu mensaje se envía desde este formulario.
           </p>
 
           <button
