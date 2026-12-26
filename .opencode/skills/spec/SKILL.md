@@ -13,6 +13,7 @@ Before starting:
 2. Inspect the `specs/` directory if it exists.
 3. Identify existing specs and their numbering.
 4. Read the relevant project documentation.
+5. **Check the agent mode.** If the current mode is **Plan mode**, do not create, write, edit, or delete any file anywhere — not inside the project (`specs/`, source, etc.), not in `~/.opencode/plan`, not in `/tmp`, and not in any other location. Do not save a draft spec anywhere. You may still inspect files and ask/answer questions, and present the spec content in the conversation; tell the user that saving it to `specs/NN-slug.md` requires leaving Plan mode.
 
 ---
 
@@ -123,6 +124,8 @@ Specs generated for this project must be written in **Spanish**, preserving tech
 
 **Saving the Spec:**
 
+0. **Plan mode guard:** If you are in Plan mode, do not save the file anywhere (including temporary, plan, or outside-project directories). Return the complete spec in the conversation and state that saving to `specs/NN-slug.md` is blocked until the user leaves Plan mode.
+
 1. Determine the next sequential number by inspecting the `specs/` directory.
    - Find the highest existing spec number and increment it.
    - Use two digits with leading zeros.
@@ -161,6 +164,7 @@ Specs generated for this project must be written in **Spanish**, preserving tech
 ## Hard rules
 
 - **Never write code during this command.** Only the spec's `.md` file at the end.
+- **In Plan mode, create nothing.** Never create, write, edit, or delete files—neither in the project nor outside it (no `specs/`, no plan directory, no temp directory). Do not treat `specs/NN-slug.md` as an exception. Present the spec only in conversation and explain that it cannot be saved until Plan mode ends.
 - **Never modify application code, even if the user says "implementalo" or similar during or after creating the spec.** This skill only creates or edits the spec `.md`. Code implementation is allowed only after the user approves the spec (state `Aprobado`/`Approved`) and explicitly invokes `/spec-impl`; if those conditions are not met, stop and state what is missing.
 - **Never infer implementation permission from answers to the spec questions.** Replies like "a" or "implementalo" only close spec decisions; they are not approval to touch code.
 - **Never propose implementing the spec after saving it.** Your job ends when the file is written. The user implements when they are ready.

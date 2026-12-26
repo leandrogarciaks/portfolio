@@ -134,6 +134,7 @@ Use this structure:
 
 - Never modify or delete application files.
 - Never create files unless the user explicitly requests persistent audit output.
+- **In Plan mode, create nothing.** Never create, write, edit, or delete any file, inside or outside the project (including `specs/audits/`, `~/.opencode/plan`, and `/tmp`). Present the audit report only in the conversation and state that saving it requires leaving Plan mode.
 - Creating an audit report does not authorize implementation or application changes.
 - **Never implement fixes without explicit authorization.** The skill ends with the report; if the user asks to fix something, tell them to do it outside this skill after reviewing the report.
 - **Analyze only the requested scope.**
@@ -159,6 +160,7 @@ The skill receives the audit scope from the conversation: a file, folder, compon
 
 - By default, present the audit report in the conversation without creating files.
 - If the user explicitly requests a persistent report, save it as a Markdown file.
+- **Plan mode overrides persistence:** if the agent is in Plan mode, never create, write, edit, or delete any file anywhere (including `specs/audits/`, the plan directory, and `/tmp`). Present the report only in the conversation and tell the user that saving it requires leaving Plan mode.
 - Store all audit reports in `specs/audits/`.
 - Use sequential numeric prefixes starting with `01`.
 - Generate a descriptive kebab-case filename based on the audit scope.

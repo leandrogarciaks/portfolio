@@ -23,6 +23,12 @@ No `.spec-config.yml` is used in this environment. Branch creation and per-step 
 
 ---
 
+### Plan mode guard
+
+If the agent is in Plan mode, stop immediately. Do not create or switch git branches, do not create, write, edit, or delete any file inside or outside the project (including the plan directory, temp directories, source files, and specs), and do not implement any step. Tell the user that implementation requires leaving Plan mode.
+
+---
+
 ## Instructions
 
 Follow these four phases in strict order. **Do not advance to the next phase if the previous one did not complete correctly.**

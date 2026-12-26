@@ -14,8 +14,8 @@ export const App = () => {
         <ProjectsSection />
         <AboutMeSections />
         <CareerJourneySection />
-        <Footer />
       </main>
+      <Footer />
     </>
   );
 };

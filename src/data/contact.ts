@@ -7,6 +7,9 @@ export interface SocialLink {
   external: boolean;
 }
 
+export const CONTACT_EMAIL = "garcia.leandrolucas@gmail.com";
+export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
+
 export const socialLinks: SocialLink[] = [
   {
     id: "github",
@@ -23,7 +26,7 @@ export const socialLinks: SocialLink[] = [
   {
     id: "email",
     name: "Email",
-    href: "mailto:garcia.leandrolucas@gmail.com",
+    href: CONTACT_EMAIL_HREF,
     external: false,
   },
 ];
