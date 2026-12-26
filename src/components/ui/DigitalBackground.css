@@ -1,0 +1,124 @@
+.digital-background {
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-charcoal);
+}
+
+.digital-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 28% 42% at 0% 0%,
+      color-mix(in oklab, var(--color-lime) 30%, transparent) 0%,
+      color-mix(in oklab, var(--color-lime) 12%, transparent) 34%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 20% 62% at 0% 42%,
+      color-mix(in oklab, var(--color-lime) 7%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 26% 42% at 100% 100%,
+      color-mix(in oklab, var(--color-lime) 32%, transparent) 0%,
+      color-mix(in oklab, var(--color-lime) 13%, transparent) 36%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 46% 60% at 100% 100%,
+      color-mix(in oklab, var(--color-lime) 9%, transparent) 0%,
+      transparent 72%
+    );
+}
+
+.digital-background__topline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--color-lime) 24%, transparent),
+    transparent
+  );
+}
+
+.digital-background__dots {
+  position: absolute;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--color-muted-dark) 55%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+  opacity: 0.55;
+}
+
+.digital-background__dots--top-right {
+  top: 4rem;
+  right: 2rem;
+  width: 17rem;
+  height: 9.5rem;
+  -webkit-mask-image: linear-gradient(to left, black 45%, transparent 100%);
+  mask-image: linear-gradient(to left, black 45%, transparent 100%);
+}
+
+.digital-background__dots--bottom-left {
+  bottom: 6.5rem;
+  left: 2rem;
+  width: 14rem;
+  height: 11rem;
+  -webkit-mask-image: linear-gradient(to right, black 55%, transparent 100%);
+  mask-image: linear-gradient(to right, black 55%, transparent 100%);
+}
+
+.digital-background__circuit {
+  position: absolute;
+  height: auto;
+}
+
+.digital-background__circuit--top-left {
+  top: 0.5rem;
+  left: 0;
+  width: min(620px, 45vw);
+}
+
+.digital-background__circuit--bottom-right {
+  right: 0;
+  bottom: 9rem;
+  width: min(560px, 42vw);
+}
+
+.digital-background__node {
+  filter: drop-shadow(
+    0 0 6px color-mix(in oklab, var(--color-lime) 70%, transparent)
+  );
+}
+
+.digital-background__bracket {
+  position: absolute;
+  top: 3.25rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+}
+
+.digital-background__bracket-path {
+  filter: drop-shadow(
+    0 0 4px color-mix(in oklab, var(--color-lime) 45%, transparent)
+  );
+}
+
+@media (max-width: 1023px) {
+  .digital-background__dots,
+  .digital-background__circuit,
+  .digital-background__bracket {
+    display: none;
+  }
+}

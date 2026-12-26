@@ -5,6 +5,7 @@ import { handleSectionLinkClick } from "../../lib/sectionNavigation";
 import { ButtonPrimary } from "../../components/ui/ButtonPrimary";
 import { ButtonSecondary } from "../../components/ui/ButtonSecondary";
 import { SocialLinks } from "../../components/ui/SocialLinks";
+import { DigitalBackground } from "../../components/ui/DigitalBackground";
 
 export const HeroSections = () => {
   const sectionId: SectionId = "inicio";
@@ -14,9 +15,10 @@ export const HeroSections = () => {
       <section
         id={sectionId}
         tabIndex={-1}
-        className="hero bg-charcoal scroll-mt-20 focus:outline-none"
+        className="hero relative isolate scroll-mt-20 overflow-hidden bg-charcoal focus:outline-none"
       >
-        <div className="app-container flex min-h-[calc(100dvh-5rem)] flex-col">
+        <DigitalBackground />
+        <div className="app-container relative flex min-h-[calc(100dvh-5rem)] flex-col">
           <div className="grid flex-1 grid-cols-1 content-center gap-8 py-10 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div className="flex flex-col items-start gap-4">
               <div className="flex items-center gap-2">
