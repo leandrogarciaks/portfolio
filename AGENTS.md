@@ -11,12 +11,12 @@ React 19 + TypeScript + Vite portfolio site (single page, no test suite, single 
 | `npm run lint` | `eslint .` |
 | `npm run preview` | Serve `dist/` locally |
 
-Package manager: **npm** — lockfile is `package-lock.json`; CI uses `npm ci`.
+Package manager: **npm** — lockfile is `package-lock.json`.
 
 ## Build quirks (agent-relevant)
 
 - `npm run build` runs `tsc -b` first, so type errors fail the build. There is **no separate typecheck or test script**; no test runner is installed — don't look for one.
-- Vite `base` is `/portfolio/` (`vite.config.ts`). Builds output to `dist/` and are intended to be served from that subpath (GitHub Pages).
+- Vite `base` is `/` by default (`vite.config.ts` does not override it). Builds output to `dist/`; `vercel.json` declares the SPA rewrite `/(.*)` → `/index.html` so clean routes work on direct load in Vercel.
 - React Compiler is enabled via `babel-plugin-react-compiler` (`@rolldown/plugin-babel`) in `vite.config.ts` — README warns it affects dev/build performance.
 - Tailwind CSS v4; theme tokens (`--color-charcoal`, `--color-lime`, ...) and fonts (JetBrains Mono, Work Sans) are declared in `src/index.css` (`@theme`, `@font-face`), not a `tailwind.config.js`. Prettier uses `prettier-plugin-tailwindcss` (class sorting).
 
@@ -34,13 +34,16 @@ Package manager: **npm** — lockfile is `package-lock.json`; CI uses `npm ci`.
 - `src/main.tsx` — entry; boots `<App />` in `StrictMode` into `#root`.
 - `src/App.tsx` — shell: `Navbar` + `main` with Hero, Skills, Projects, AboutMe, CareerJourney sections.
 - `src/data/` — static content: `skills.ts`, `projects.ts`, `experiences.ts`, `navigation.ts`.
+- `src/lib/sectionNavigation.ts` — History API navigation: route resolution, scroll, focus and URL normalization.
+- `src/hooks/useSectionNavigation.ts` — initializes section navigation once on mount (via `App.tsx`).
 - `src/components/` — `navbar/`, `sections/` (LabelSection, proyect), `ui/` (ButtonPrimary, ButtonSecondary, FilterButtons, SocialLinks), `FieldCanvas.tsx`.
 - `src/sections/` — section components (about-me, career-journey, hero, projects, skills).
 - `public/` — static assets served at root.
 
 ## Deploy
 
-- `.github/workflows/deploy.yml`: push to `staging` → `npm ci` + `npm run build` (Node 22) → upload `dist/` to GitHub Pages.
+- Hosted on Vercel, which auto-detects Vite and publishes `dist/`.
+- `vercel.json` only declares SPA rewrites (`/(.*)` → `/index.html`); no `build` or `outputDirectory` overrides.
 - `dist/` is gitignored and never committed.
 
 ## What does not exist here
