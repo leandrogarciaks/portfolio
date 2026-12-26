@@ -1,7 +1,8 @@
-import type { navigationLink } from "../../data/navigation";
+import type { NavigationLink } from "../../data/navigation";
+import { handleSectionLinkClick } from "../../lib/sectionNavigation";
 
 interface desktopMenuProps {
-  links: navigationLink[];
+  links: NavigationLink[];
 }
 
 export const DesktopMenu = ({ links }: desktopMenuProps) => {
@@ -11,7 +12,10 @@ export const DesktopMenu = ({ links }: desktopMenuProps) => {
         {links.map((link) => (
           <li key={link.id}>
             <a
-              href={link.url}
+              href={link.path}
+              onClick={(event) =>
+                handleSectionLinkClick(event, link.sectionId)
+              }
               className="text-muted-dark hover:text-dark-text focus-visible:outline-focus rounded-sm transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               {link.name}

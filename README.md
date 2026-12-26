@@ -24,7 +24,7 @@ Gestor de paquetes: **npm** (`package-lock.json`).
 
 ## Despliegue
 
-Al hacer push a la rama `staging`, GitHub Actions ejecuta CI: `npm ci`, `npm run build` (Node 22), y publica la carpeta `dist/` en GitHub Pages. `dist/` está en `.gitignore` y no se commitea.
+El sitio se despliega en Vercel, que autodetecta el proyecto Vite y publica la carpeta `dist/`. `vercel.json` define el rewrite SPA `/(.*)` → `/index.html` para que las rutas limpias (`/sobre-mi`, `/proyectos`, `/experiencia`, `/contacto`) funcionen al cargar directo o recargar. La base de Vite es `/`. `dist/` está en `.gitignore` y no se commitea.
 
 ## Estructura del proyecto
 
@@ -34,6 +34,8 @@ src/
   App.tsx       # Shell: Navbar + secciones (hero, skills, proyectos, about-me, career-journey)
   index.css     # Import de Tailwind, tokens @theme y fuentes (JetBrains Mono, Work Sans)
   data/         # Contenido estático: skills, proyectos, experiencias, navegación
+  lib/          # Lógica de navegación por rutas limpias (sectionNavigation.ts)
+  hooks/        # Hooks de React (useSectionNavigation.ts)
   components/   # Componentes de UI reutilizables y componentes de sección
   sections/     # Secciones de página
 public/         # Assets estáticos

@@ -57,7 +57,6 @@ export const ProjectGrid = () => {
           ) : (
             <ActionButton
               label="Ver más proyectos"
-              href="#"
               icon="arrow-up-right"
               variant="outline"
             />
