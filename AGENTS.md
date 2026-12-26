@@ -46,3 +46,21 @@ Package manager: **npm** — lockfile is `package-lock.json`; CI uses `npm ci`.
 ## What does not exist here
 
 No tests, monorepo, codegen, migrations, or dotenv loading. No pre-commit config.
+
+## Flujo de auditorías, specs e implementación (obligatorio)
+
+El trabajo sigue este orden estricto:
+
+1. Se crea el markdown de auditoría en `specs/audits/`.
+2. El usuario revisa la auditoría a mano.
+3. Se crea la spec correspondiente en `specs/` partiendo de la auditoría, con estado inicial `Borrador`.
+4. El usuario revisa la spec.
+5. El usuario cambia el estado de la spec y recién entonces se implementan los cambios paso a paso según `## Plan de implementación`, ejecutando `/spec-impl`.
+
+Reglas duras:
+
+- **No modificar archivos de código sin aprobación explícita del usuario y sin invocar `/spec-impl`.**
+- La aprobación se refleja únicamente en el estado de la spec: debe estar en `Aprobado`/`Approved` (o equivalente). Si está en `Borrador`, `En revisión` o equivalente, no se implementa.
+- Crear o editar una spec (por ejemplo con `/spec`) nunca autoriza a tocar código, aunque el usuario diga «implementalo», «hacelo» o similar.
+- Implementar solo lo que dice la spec, respetando su alcance y avanzando paso a paso según su plan de implementación.
+- Si falta la aprobación o no se invocó `/spec-impl`, detenerse, explicar la condición faltante y pedir al usuario que revise/apruebe la spec o ejecute `/spec-impl`.
