@@ -11,7 +11,7 @@ export const CertificationsSection = () => {
           labelSection={"CERTIFICADOS Y CURSOS"}
           labelColor={"text-primary-text"}
           title={"Formación y desarrollo profesional."}
-          labelSectionColor={"text-muted-dark"}
+          labelSectionColor={"text-secondary-text"}
           subtitle={
             "Cursos y certificados que complementan mi experiencia profesional."
           }

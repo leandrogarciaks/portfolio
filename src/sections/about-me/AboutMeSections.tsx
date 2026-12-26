@@ -32,7 +32,7 @@ export const AboutMeSections = () => {
             labelSection={"UN POCO SOBRE MI"}
             labelColor={"text-primary-text"}
             title={"Desarrollo, aprendizaje y evolución"}
-            labelSectionColor={"text-muted-dark"}
+            labelSectionColor={"text-secondary-text"}
           />
           <div className="mt-6 grid grid-cols-1 items-start gap-8 md:mt-8 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
             <div className="information w-full min-w-0">
