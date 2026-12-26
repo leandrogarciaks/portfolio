@@ -5,28 +5,33 @@ interface WorkExperienceItemProps {
 }
 
 export const WorkExperienceItem = ({ experience }: WorkExperienceItemProps) => {
+  const roleLabel =
+    experience.employmentType === "Freelance"
+      ? `${experience.role} (freelance)`
+      : experience.role;
+
   return (
-    <article className="work-experience-item">
-      <div className="timeline-marker">
-        <span className="dot active" />
-        <span className="line" />
-      </div>
+    <article>
+      <span
+        aria-hidden="true"
+        className="bg-primary-text absolute top-1 left-0 size-2.5 rounded-full"
+      />
 
-      <div className="work-experience-content">
-        <span className="date">
-          {experience.startDate} - {experience.endDate}
-        </span>
+      <p className="text-secondary-text font-mono text-xs">
+        {experience.startDate} — {experience.endDate}
+      </p>
 
-        <h3 className="title">{experience.role}</h3>
+      <h3 className="text-primary-text mt-3 text-xl font-semibold">
+        {roleLabel}
+      </h3>
 
-        <span className="company">{experience.company}</span>
+      <p className="text-secondary-text mt-1 text-sm">{experience.company}</p>
 
-        <ul className="text list-disc pl-5">
-          {experience.description.map((item, index) => (
-            <li key={index}>{item}</li>
-          ))}
-        </ul>
-      </div>
+      <ul className="text-primary-text mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+        {experience.description.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
     </article>
   );
 };

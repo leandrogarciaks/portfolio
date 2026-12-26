@@ -59,9 +59,9 @@ export const experiencesList: Experience[] = [
     startDate: "Nov. 2018",
     endDate: "Abr. 2022",
     description: [
-      "Maquetado de sitios web para marcas como Mercedes-Benz, Philip Morris y Nivea.",
-      "Desarrollo de piezas digitales, animaciones y newsletters.",
-      "Trabajo colaborativo con equipos de diseño y desarrollo.",
+      "Maquetado de sitios para Mercedes-Benz, Philip Morris y Nivea.",
+      "Piezas digitales, animaciones y newsletters.",
+      "Trabajo en equipo con diseño y desarrollo.",
     ],
     technologies: [
       "Sitecore",

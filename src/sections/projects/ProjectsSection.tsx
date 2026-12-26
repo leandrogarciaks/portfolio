@@ -14,7 +14,7 @@ export const ProjectsSection = () => {
           labelSection={"TRABAJOS SELECCIONADOS"}
           labelColor={"text-primary-text"}
           title={"Algunos de mis trabajos"}
-          labelSectionColor={"text-muted-dark"}
+          labelSectionColor={"text-secondary-text"}
           subtitle={
             "Una selección de proyectos y experiencias de mi recorrido como desarrollador."
           }

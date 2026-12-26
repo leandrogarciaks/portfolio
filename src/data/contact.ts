@@ -1,4 +1,4 @@
-import cvFile from "../assets/file/cv-leandro-lucas-garcia-kristeff-secoff.pdf";
+import cvFile from "../assets/file/cv_leandro_lucas_garcia_kristeff_secoff.pdf";
 
 export interface SocialLink {
   id: "github" | "linkedin" | "email";
@@ -30,5 +30,5 @@ export const socialLinks: SocialLink[] = [
 
 export const cvDownload = {
   href: cvFile,
-  downloadName: "CV-Leandro-Garcia.pdf",
+  downloadName: "CV-Leandro-Garcia-Kristeff-Secoff.pdf",
 } as const;

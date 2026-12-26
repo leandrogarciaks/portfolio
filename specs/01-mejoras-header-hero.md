@@ -49,7 +49,7 @@ El Header y el Hero concentran problemas funcionales —anclas inexistentes, fue
 Esta spec no introduce persistencia. Agrega datos estáticos centralizados para contacto y descarga de CV en `src/data/contact.ts`:
 
 ```ts
-import cvFile from "../assets/file/cv-leandro-lucas-garcia-kristeff-secoff.pdf";
+import cvFile from "../assets/file/cv_leandro_lucas_garcia_kristeff_secoff.pdf";
 
 export interface SocialLink {
   id: "github" | "linkedin" | "email";
@@ -154,13 +154,13 @@ Contratos de botones:
 
 ## Riesgos
 
-| Riesgo                                                                                            | Mitigación                                                                                                                                |
-| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `ButtonSecondary` se usa en fondos oscuros y claros y podría perder contraste                     | Usar variantes `dark` / `light` con tokens y revisar Hero, Career Journey y Certifications antes de cerrar el paso.                       |
-| El offset `scroll-mt-20` quedaría desalineado si cambia la altura del Header                      | Fijar el Header en `h-20` y dejar la relación documentada para futuros cambios.                                                           |
-| El menú móvil con bloqueo de scroll ampliado puede dejar estilos residuales                          | Restaurar `document.documentElement.style.overflow` y `document.body.style.overflow` en los handlers de cierre, Escape y clic en enlace; verificar apertura, cierre y Escape. El menú no se desmonta durante la navegación. |
-| Cambiar `CertificationsItem` a estado deshabilitado modifica una sección fuera del área principal | Mantener el cambio limitado a la llamada de `ButtonSecondary` y conservar el texto “Ver certificado”.                                     |
-| Las fuentes pueden compilar pero fallar en runtime por una ruta incorrecta                        | Verificar en `npm run dev` que no haya 404 y que `document.fonts.check` devuelva `true` para ambas familias.                              |
+| Riesgo                                                                                            | Mitigación                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ButtonSecondary` se usa en fondos oscuros y claros y podría perder contraste                     | Usar variantes `dark` / `light` con tokens y revisar Hero, Career Journey y Certifications antes de cerrar el paso.                                                                                                         |
+| El offset `scroll-mt-20` quedaría desalineado si cambia la altura del Header                      | Fijar el Header en `h-20` y dejar la relación documentada para futuros cambios.                                                                                                                                             |
+| El menú móvil con bloqueo de scroll ampliado puede dejar estilos residuales                       | Restaurar `document.documentElement.style.overflow` y `document.body.style.overflow` en los handlers de cierre, Escape y clic en enlace; verificar apertura, cierre y Escape. El menú no se desmonta durante la navegación. |
+| Cambiar `CertificationsItem` a estado deshabilitado modifica una sección fuera del área principal | Mantener el cambio limitado a la llamada de `ButtonSecondary` y conservar el texto “Ver certificado”.                                                                                                                       |
+| Las fuentes pueden compilar pero fallar en runtime por una ruta incorrecta                        | Verificar en `npm run dev` que no haya 404 y que `document.fonts.check` devuelva `true` para ambas familias.                                                                                                                |
 
 ## Qué NO está en esta especificación
 

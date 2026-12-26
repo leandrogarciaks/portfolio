@@ -161,6 +161,8 @@ Specs generated for this project must be written in **Spanish**, preserving tech
 ## Hard rules
 
 - **Never write code during this command.** Only the spec's `.md` file at the end.
+- **Never modify application code, even if the user says "implementalo" or similar during or after creating the spec.** This skill only creates or edits the spec `.md`. Code implementation is allowed only after the user approves the spec (state `Aprobado`/`Approved`) and explicitly invokes `/spec-impl`; if those conditions are not met, stop and state what is missing.
+- **Never infer implementation permission from answers to the spec questions.** Replies like "a" or "implementalo" only close spec decisions; they are not approval to touch code.
 - **Never propose implementing the spec after saving it.** Your job ends when the file is written. The user implements when they are ready.
 - **Never assume decisions the user did not confirm.** If you are missing information, ask — in Phase 2, which is where the questions belong.
 - **Do not re-ask in Phase 3 what was already answered in Phase 2.** If the information is complete, write the whole spec and save it. Section-by-section confirmation is the fallback for incomplete information, not the default.

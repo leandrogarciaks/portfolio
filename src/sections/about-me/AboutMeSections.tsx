@@ -24,7 +24,7 @@ export const AboutMeSections = () => {
     <>
       <section
         id="sobre-mi"
-        className="border-border/50 scroll-mt-20 border-b py-10"
+        className="border-border/50 bg-warm-white scroll-mt-20 border-b py-10"
       >
         <div className="app-container">
           <LabelSection
@@ -32,7 +32,7 @@ export const AboutMeSections = () => {
             labelSection={"UN POCO SOBRE MI"}
             labelColor={"text-primary-text"}
             title={"Desarrollo, aprendizaje y evolución"}
-            labelSectionColor={"text-muted-dark"}
+            labelSectionColor={"text-secondary-text"}
           />
           <div className="mt-6 grid grid-cols-1 items-start gap-8 md:mt-8 md:grid-cols-2 md:gap-x-10 lg:gap-x-14">
             <div className="information w-full min-w-0">
@@ -70,7 +70,7 @@ export const AboutMeSections = () => {
               />
             </div>
             <div className="tecnologies w-full min-w-0">
-              <h3 className="font-mono text-xs uppercase tracking-wide text-secondary-text">
+              <h3 className="text-secondary-text font-mono text-xs tracking-wide uppercase">
                 TECNOLOGÍAS PRINCIPALES
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -92,7 +92,7 @@ export const AboutMeSections = () => {
                     ),
                 )}
               </div>
-              <p className="mt-6 text-secondary-text">
+              <p className="text-secondary-text mt-6">
                 Otras tecnologías y herramientas con las que he trabajado
                 durante mi trayectoria laboral y academica.
               </p>
@@ -112,17 +112,16 @@ export const AboutMeSections = () => {
                     <div
                       key={category.id}
                       aria-hidden={!isActive}
-                      className={`col-start-1 row-start-1 grid content-start grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
+                      className={`col-start-1 row-start-1 grid grid-cols-1 content-start gap-x-4 gap-y-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${
                         isActive
                           ? "visible opacity-100"
-                          : "invisible opacity-0 pointer-events-none"
+                          : "pointer-events-none invisible opacity-0"
                       }`}
                     >
                       {skills
                         .filter(
                           (skill) =>
-                            !skill.featured &&
-                            skill.category === category.id,
+                            !skill.featured && skill.category === category.id,
                         )
                         .map((skill) => (
                           <div
